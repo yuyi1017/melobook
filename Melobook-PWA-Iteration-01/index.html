@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#5c6e20" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="★Melobook★" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <title>★Melobook★｜古著選品帳</title>
+  <style>
+    :root{
+      --bg:#f5f5f2;--paper:#fff;--ink:#1f2722;--muted:#768078;--line:#e5e8e3;--accent:#2f6e59;--accent-soft:#e4f1ea;--warm:#b76946;--warm-soft:#faece5;--danger:#b34f49;--danger-soft:#f9e8e6;--info:#587a99;--info-soft:#e8f0f6;--shadow:0 12px 34px rgba(31,39,34,.08);--radius:22px;--safe-bottom:env(safe-area-inset-bottom,0px)
+    }
+    *{box-sizing:border-box}html{background:#e7e8e3}body{margin:0;background:#e7e8e3;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.01em}button,input,select,textarea{font:inherit}button{touch-action:manipulation}a{color:inherit}.app{width:min(100%,460px);min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding:0 0 calc(84px + var(--safe-bottom));overflow:hidden}.topbar{height:50px;padding:13px 20px 0;display:flex;align-items:center;justify-content:space-between;color:#414942;font-size:12px;font-weight:800}.status-dots{letter-spacing:2px;font-size:10px}.screen{display:none;padding:6px 17px 26px;animation:fade .18s ease}.screen.active{display:block}@keyframes fade{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}
+    h1,h2,h3,p{margin:0}.heading{display:flex;justify-content:space-between;align-items:flex-start;margin:6px 1px 17px}.eyebrow{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:4px}.heading h1{font-size:29px;letter-spacing:-.045em;line-height:1.08}.heading h2{font-size:22px;letter-spacing:-.035em;line-height:1.2}.round-btn,.icon-btn{border:0;background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:0 3px 11px rgba(20,30,24,.05);display:grid;place-items:center}.round-btn{width:42px;height:42px;border-radius:15px;font-size:21px}.icon-btn{width:34px;height:34px;border-radius:12px;font-size:18px}.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 10px}.section-head h3{font-size:15px;letter-spacing:-.01em}.text-btn{border:0;background:transparent;color:var(--accent);font-size:13px;font-weight:800;cursor:pointer;padding:6px 2px}.muted{color:var(--muted)}.tiny{font-size:11px}.hidden{display:none!important}
+    .notice{display:flex;gap:10px;align-items:flex-start;border:1px solid #cde1d6;background:#f2f9f5;border-radius:16px;padding:12px 13px;margin:0 0 14px;color:#38624f}.notice .notice-icon{font-size:16px;line-height:1.2}.notice p{font-size:12px;line-height:1.5;flex:1}.notice button{border:0;background:transparent;color:#2f6e59;font-weight:800;font-size:12px;padding:0;cursor:pointer;white-space:nowrap}
+    .month-control{background:var(--paper);border:1px solid var(--line);border-radius:14px;height:38px;padding:0 9px;color:var(--ink);font-size:12px;font-weight:700;outline-color:var(--accent)}
+    .summary-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:10px}.stat{background:var(--paper);padding:15px;border-radius:19px;box-shadow:0 5px 20px rgba(15,25,20,.035);min-height:98px}.stat.hero{background:linear-gradient(145deg,#387761,#286550);color:#fff}.stat .label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:10px}.stat.hero .label{color:rgba(255,255,255,.78)}.stat strong{display:block;font-size:24px;line-height:1;letter-spacing:-.055em;white-space:nowrap}.stat .caption{display:block;font-size:11px;margin-top:8px;color:var(--muted);line-height:1.25}.stat.hero .caption{color:rgba(255,255,255,.76)}.two-stats{display:grid;gap:10px}.two-stats .stat{min-height:44px;padding:12px 14px}.two-stats .stat .label{margin-bottom:5px}.two-stats .stat strong{font-size:18px}.two-stats .stat .caption{display:none}.metric-line{background:var(--paper);border-radius:18px;padding:14px 15px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.metric-line .metric-name{font-size:12px;color:var(--muted);font-weight:700}.metric-line b{font-size:15px}.metric-line b.positive{color:var(--accent)}.metric-line b.negative{color:var(--danger)}
+    .bar-card{background:var(--paper);padding:15px;border-radius:18px}.bar-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin-bottom:12px}.bar-top span{color:var(--muted)}.bar{height:9px;border-radius:999px;background:#edf0ec;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease}.bar-note{font-size:11px;color:var(--muted);line-height:1.45;margin-top:9px}
+    .tabs{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,460px);height:74px;padding:7px 8px calc(7px + var(--safe-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(12px);display:grid;grid-template-columns:repeat(5,1fr)}.tab{border:0;background:transparent;color:#9ca49d;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;border-radius:14px;font-size:10px;cursor:pointer;min-width:0}.tab .tab-icon{font-size:18px;line-height:21px}.tab.active{color:var(--accent);font-weight:800}.tab.active .tab-icon{background:var(--accent-soft);padding:2px 10px;border-radius:999px}
+    .fab{position:fixed;z-index:25;bottom:94px;left:calc(50% + 156px);transform:translateX(-50%);width:54px;height:54px;border:0;border-radius:18px;background:var(--ink);color:white;font-size:29px;line-height:1;box-shadow:var(--shadow);cursor:pointer}@media(max-width:390px){.fab{left:auto;right:17px;transform:none}}
+    .search-wrap{position:relative;margin-bottom:10px}.search-wrap span{position:absolute;left:13px;top:12px;color:#89928a;font-size:15px}.search{width:100%;height:42px;border:1px solid var(--line);border-radius:14px;padding:0 13px 0 35px;background:var(--paper);outline-color:var(--accent);font-size:13px}.filter-row{display:flex;gap:7px;overflow-x:auto;padding:0 0 12px}.filter-row::-webkit-scrollbar{display:none}.pill{border:1px solid var(--line);border-radius:999px;background:var(--paper);color:#59635c;font-size:12px;font-weight:700;padding:8px 12px;white-space:nowrap;cursor:pointer}.pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    .card{background:var(--paper);border-radius:19px;padding:12px;margin-bottom:10px;box-shadow:0 4px 17px rgba(22,32,26,.027)}.item-card{display:grid;grid-template-columns:78px 1fr;gap:12px;cursor:pointer}.thumb{background:linear-gradient(135deg,#dcece4,#c9ddd3);width:78px;height:92px;border-radius:14px;overflow:hidden;display:grid;place-items:center;font-size:27px;color:#60806e;position:relative}.thumb.warm{background:linear-gradient(135deg,#f5ddd0,#eac0ac);color:#a85f40}.thumb.lilac{background:linear-gradient(135deg,#e3dded,#ccc2dc);color:#745f92}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.item-top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}.item-name{font-size:15px;font-weight:850;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.status-chip{font-size:10px;font-weight:800;padding:5px 7px;border-radius:999px;white-space:nowrap;background:var(--accent-soft);color:var(--accent)}.status-chip.bundle{background:var(--warm-soft);color:var(--warm)}.status-chip.sold{background:#eef0ee;color:#707973}.status-chip.archived{background:#eeeef2;color:#777885}.tags{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}.tag{font-size:10px;background:#f3f4f1;color:#657067;border-radius:999px;padding:4px 7px;font-weight:700}.item-bottom{display:flex;align-items:flex-end;justify-content:space-between;margin-top:11px;gap:8px}.price-block{font-size:10px;color:var(--muted)}.price-block b{display:block;color:var(--ink);font-size:14px;margin-top:3px}.profit-small{font-size:12px;font-weight:850;color:var(--accent);white-space:nowrap}.profit-small.negative{color:var(--danger)}.empty{border:1.5px dashed #d5ddd6;background:rgba(255,255,255,.62);border-radius:19px;padding:28px 18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.55}.empty strong{display:block;color:var(--ink);font-size:14px;margin-bottom:5px}
+    .bundle-card{background:var(--paper);border-radius:20px;padding:14px;margin-bottom:10px}.bundle-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.bundle-name{font-size:16px;font-weight:850;margin-bottom:5px}.bundle-meta{font-size:12px;color:var(--muted);line-height:1.4}.bundle-price{text-align:right;font-size:16px;font-weight:850;white-space:nowrap}.stack{display:flex;margin:13px 0 12px;min-height:36px}.stack .mini{width:39px;height:39px;border:2px solid #fff;background:linear-gradient(135deg,#dcece4,#c9ddd3);border-radius:12px;margin-right:-7px;display:grid;place-items:center;font-size:15px;color:#60806e;overflow:hidden}.stack .mini:nth-child(even){background:linear-gradient(135deg,#f5ddd0,#eac0ac);color:#a85f40}.stack .mini img{width:100%;height:100%;object-fit:cover}.bundle-foot{border-top:1px solid var(--line);padding-top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}.outline-btn{border:1px solid #d3e2d9;background:#fff;color:var(--accent);font-weight:800;font-size:12px;padding:8px 10px;border-radius:11px;cursor:pointer}.outline-btn.warm{border-color:#efd6c9;color:var(--warm)}
+    .sale-card{display:flex;gap:11px;align-items:center;background:var(--paper);border-radius:18px;padding:11px;margin-bottom:9px;cursor:pointer}.sale-card .thumb{width:54px;height:54px;border-radius:13px;flex:0 0 54px;font-size:21px}.sale-main{min-width:0;flex:1}.sale-name{font-size:14px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sale-sub{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.35}.sale-price{text-align:right;font-size:13px;font-weight:850;white-space:nowrap}.sale-price .profit{font-size:11px;color:var(--accent);display:block;margin-top:5px}.sale-price .profit.negative{color:var(--danger)}.sale-card.cancelled{opacity:.65;background:#f8f8f7}.sale-card.cancelled .sale-price .profit{color:#737a74}
+    .setting-card{background:var(--paper);border-radius:20px;padding:15px;margin-bottom:11px}.setting-title{font-size:14px;font-weight:850;margin-bottom:6px}.setting-card p{font-size:12px;color:var(--muted);line-height:1.55}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border-bottom:0;padding-bottom:0}.setting-row:first-of-type{padding-top:8px}.setting-row .row-left{min-width:0}.setting-row b{font-size:13px;display:block}.setting-row small{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}.danger-btn{border:1px solid #efd2cf;background:#fff;color:var(--danger);font-weight:800;font-size:12px;padding:9px 10px;border-radius:11px;cursor:pointer}.secondary-btn{border:1px solid #d6e1da;background:#fff;color:var(--accent);font-weight:800;font-size:12px;padding:9px 10px;border-radius:11px;cursor:pointer}.primary-btn{border:0;background:var(--accent);color:#fff;font-weight:850;font-size:14px;border-radius:14px;height:48px;padding:0 16px;cursor:pointer}.primary-btn.full{width:100%}.plain-btn{border:0;background:transparent;color:var(--accent);font-weight:800;font-size:12px;padding:5px;cursor:pointer}
+    .modal-backdrop{position:fixed;z-index:50;inset:0;background:rgba(20,28,23,.43);display:none;align-items:flex-end;justify-content:center}.modal-backdrop.open{display:flex}.sheet{width:min(100%,460px);max-height:min(92vh,850px);background:var(--bg);border-radius:28px 28px 0 0;padding:11px 17px calc(24px + var(--safe-bottom));overflow-y:auto;animation:slide .22s ease}@keyframes slide{from{transform:translateY(22px);opacity:.45}to{transform:none;opacity:1}}.dialog{align-self:center;border-radius:25px;padding:18px;width:calc(100% - 30px);max-height:88vh}.handle{width:42px;height:5px;background:#d2d8d3;border-radius:999px;margin:0 auto 15px}.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 17px}.sheet-head h2{font-size:19px;letter-spacing:-.035em}.close-btn{border:0;background:transparent;color:#69726b;font-size:24px;line-height:1;cursor:pointer;padding:4px}.form-note{font-size:12px;color:var(--muted);line-height:1.5;margin:-5px 1px 13px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:11px}.field label{font-size:11px;font-weight:800;color:#647068}.field input,.field select,.field textarea{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:13px;min-height:42px;padding:0 11px;outline-color:var(--accent);font-size:14px}.field textarea{min-height:72px;padding-top:10px;resize:vertical}.field input::placeholder,.field textarea::placeholder{color:#adb4ae}.field .field-help{font-size:10px;color:var(--muted);margin-top:1px}.photo-box{height:148px;border:1.5px dashed #c8dbcf;background:#f7fbf8;border-radius:17px;display:grid;place-items:center;color:var(--accent);position:relative;overflow:hidden;cursor:pointer;margin-bottom:10px}.photo-box input{position:absolute;inset:0;opacity:0;cursor:pointer}.photo-box img{width:100%;height:100%;object-fit:cover}.photo-box .photo-placeholder{text-align:center;font-size:13px;font-weight:800;line-height:1.5}.photo-box .photo-placeholder span{display:block;font-size:29px;margin-bottom:4px}.photo-actions{display:flex;justify-content:flex-end;margin:-3px 0 11px}.candidate{display:flex;align-items:center;gap:10px;border:1px solid transparent;background:#fafbf9;border-radius:14px;padding:9px;margin-bottom:7px;cursor:pointer}.candidate:has(input:checked){border-color:var(--accent);background:#f0f8f4}.candidate input{width:17px;height:17px;accent-color:var(--accent);flex:0 0 auto}.candidate .thumb{width:44px;height:44px;border-radius:11px;font-size:18px;flex:0 0 44px}.candidate .candidate-name{font-size:13px;font-weight:850}.candidate .candidate-meta{font-size:11px;color:var(--muted);margin-top:4px}.divider{height:1px;background:var(--line);margin:15px 0}.detail-hero{background:var(--paper);border-radius:19px;padding:13px;display:flex;gap:13px;align-items:center}.detail-hero .thumb{width:84px;height:97px;flex:0 0 84px}.detail-title{font-size:18px;font-weight:900;line-height:1.25}.detail-sub{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.45}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.detail-box{background:#fff;border-radius:14px;padding:11px}.detail-box small{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-bottom:5px}.detail-box b{font-size:14px}.detail-section{margin-top:17px}.detail-section h3{font-size:13px;margin-bottom:9px}.detail-section p{font-size:12px;color:#5b665e;line-height:1.6;white-space:pre-wrap}.actions-row{display:flex;gap:8px;margin-top:16px}.actions-row>*{flex:1}.wide-list{margin-top:10px}.history-row{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;line-height:1.45}.history-row:last-child{border-bottom:0}.history-row b{font-size:13px}.history-row .small{font-size:11px;color:var(--muted);margin-top:3px}.transaction-warning{border-left:3px solid var(--warm);background:#fdf6f2;border-radius:0 12px 12px 0;padding:10px 12px;color:#83523c;font-size:12px;line-height:1.5;margin:12px 0}
+    .choice-list{display:grid;gap:10px}.choice{display:flex;align-items:center;gap:13px;padding:14px;background:#fff;border-radius:18px;border:1px solid var(--line);cursor:pointer;text-align:left}.choice .choice-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:21px;flex:0 0 auto}.choice.warm .choice-icon{background:var(--warm-soft);color:var(--warm)}.choice b{display:block;font-size:14px}.choice small{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}.snackbar{position:fixed;z-index:90;left:50%;bottom:calc(92px + var(--safe-bottom));transform:translate(-50%,16px);background:#26332d;color:#fff;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:750;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center}.snackbar.show{opacity:1;transform:translate(-50%,0)}.loading{position:fixed;z-index:100;inset:0;background:#f5f5f2;display:grid;place-items:center;color:#556159;font-size:13px;font-weight:800}.loading .load-inner{text-align:center}.loading .load-logo{width:55px;height:55px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(145deg,#387761,#286550);display:grid;place-items:center;color:#fff;font-size:25px;box-shadow:var(--shadow)}
+    @media(max-width:355px){.summary-grid{grid-template-columns:1fr}.two-stats{grid-template-columns:1fr 1fr}.stat.hero{min-height:83px}.form-grid{grid-template-columns:1fr}.topbar{padding-left:16px;padding-right:16px}.screen{padding-left:14px;padding-right:14px}}
+
+    /* Melobook Iteration-01：復古布料色票，操作按鈕維持高辨識度 */
+    :root{--bg:#f3e9cf;--paper:#fffaf0;--ink:#3e2c20;--muted:#806f57;--line:#ded0ad;--accent:#5c6e20;--accent-soft:#e5e8b8;--warm:#b45d28;--warm-soft:#f3d8b8;--danger:#a33d2f;--danger-soft:#f4d5cc;--info:#73634d;--info-soft:#eee4ca;--shadow:0 13px 30px rgba(71,48,31,.12)}
+    html,body{background:#cbbd9c}body{background-image:radial-gradient(rgba(115,82,50,.06) 1px,transparent 1px);background-size:5px 5px}.app{background:var(--bg);border-left:1px solid rgba(80,57,34,.12);border-right:1px solid rgba(80,57,34,.12)}
+    .app:before{content:"";display:block;height:8px;background:repeating-linear-gradient(90deg,#9e2027 0 34px,#ce6b2c 34px 68px,#8a9625 68px 102px,#5a3a2a 102px 136px,#d8a92d 136px 170px)}
+    .topbar{height:47px;color:#6b553e}.heading h1,.heading h2,.sheet-head h2,.setting-title{font-family:Georgia,"Times New Roman","Noto Serif TC",serif}.heading h1{font-size:30px}.eyebrow{color:#8c4c2b}.round-btn,.icon-btn,.card,.bundle-card,.sale-card,.setting-card,.stat,.metric-line,.bar-card,.detail-box,.detail-hero{border:1px solid rgba(126,98,61,.12)}
+    .stat.hero{background:linear-gradient(145deg,#77842c,#4f621a)}.primary-btn{background:#526717;box-shadow:0 5px 12px rgba(70,87,20,.24)}.secondary-btn,.outline-btn{background:#fffaf0;border-color:#99a25a;color:#4f621a}.danger-btn{background:#fff7ed;border-color:#c7745c;color:#8f3228}.fab{background:#9d3a27;border:2px solid #fff3da}.tabs{background:rgba(255,250,240,.96);border-color:#d6c49b}.tab.active{color:#53651a}.tab.active .tab-icon{background:#e2e5ae}.notice{background:#f5f2cf;border-color:#c7ca81;color:#58611d}.month-control,.field input,.field select,.field textarea,.search{background:#fffdf7;border-color:#d8c8a3}.loading{background:#f3e9cf}.loading .load-logo{background:linear-gradient(145deg,#b45d28,#8f3327)}.snackbar{background:#3e2c20}
+    .week-card{margin-top:10px;background:#fff4d8;border:1px solid #dcc28a;border-radius:18px;padding:14px 15px}.week-card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.week-card small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.week-card strong{font-size:20px}.week-card .week-profit{color:var(--accent)}.week-card .week-meta{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
+    .photo-box{height:132px;background:#fff7df;border-color:#b7ad75}.photo-strip{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 10px}.photo-tile{position:relative;flex:0 0 67px;width:67px;height:67px;border-radius:13px;overflow:hidden;border:2px solid transparent;background:#eadfbe}.photo-tile.primary{border-color:var(--accent)}.photo-tile img{width:100%;height:100%;object-fit:cover}.photo-tile button{position:absolute;right:3px;top:3px;border:0;background:rgba(62,44,32,.82);color:#fff;width:21px;height:21px;border-radius:999px;padding:0}.photo-tile .cover{position:absolute;left:3px;bottom:3px;background:#56651d;color:#fff;border-radius:999px;padding:2px 5px;font-size:9px}.measure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.measure-grid .field{min-width:0}.measure-grid input{width:100%}.subsection-title{font-size:13px;font-weight:900;margin:15px 1px 9px;color:#60442d}.listing-box{background:#fff4d8;border:1px solid #ddc590;border-radius:15px;padding:11px;margin-bottom:13px}.listing-box p{font-size:11px;color:var(--muted);line-height:1.5}.listing-chip{font-size:10px;padding:4px 7px;border-radius:999px;background:#efe0b7;color:#735828;font-weight:800}.listing-chip.published{background:#dde8b3;color:#526518}.weekly-list{margin-top:15px}.weekly-row{background:var(--paper);border:1px solid rgba(126,98,61,.12);border-radius:16px;padding:12px 13px;margin-bottom:8px}.weekly-row-top{display:flex;justify-content:space-between;gap:8px}.weekly-row b{font-size:13px}.weekly-row strong{color:var(--accent)}.weekly-row p{font-size:10px;color:var(--muted);line-height:1.5;margin-top:6px}.photo-count{font-size:11px;color:var(--muted);text-align:right;margin:-4px 1px 8px}.install-steps{padding-left:19px;margin:9px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+    @media(max-width:355px){.measure-grid{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <main class="app" id="appRoot" aria-live="polite">
+    <div class="topbar"><span id="todayTop">★Melobook★</span><span class="status-dots">✿ • ✦</span></div>
+
+    <section class="screen active" id="screen-dashboard">
+      <div class="heading">
+        <div><div class="eyebrow">remelo.room 專屬選品帳</div><h1>★Melobook★</h1></div>
+        <input class="month-control" id="dashboardMonth" type="month" aria-label="選擇統計月份" />
+      </div>
+      <div id="demoBanner"></div>
+      <div class="summary-grid">
+        <div class="stat hero"><span class="label" id="monthRevenueLabel">本月扣運費收入</span><strong id="dashRevenue">$0</strong><span class="caption" id="dashSalesCount">0 筆完成交易</span></div>
+        <div class="two-stats">
+          <div class="stat"><span class="label">本月損益</span><strong id="dashProfit">$0</strong></div>
+          <div class="stat"><span class="label">庫存成本</span><strong id="dashInventoryCost">$0</strong></div>
+        </div>
+      </div>
+      <div class="week-card" id="currentWeekCard"></div>
+      <div class="metric-line"><span class="metric-name">累計總損益</span><b id="dashTotalProfit">$0</b></div>
+      <div class="metric-line"><span class="metric-name">尚可販售品項</span><b id="dashAvailableCount">0 件</b></div>
+      <div class="metric-line"><span class="metric-name">套裝中的品項</span><b id="dashBundleCount">0 件</b></div>
+      <div class="section-head"><h3>庫存狀態</h3><button class="text-btn" data-action="go-items">查看衣櫃</button></div>
+      <div class="bar-card"><div class="bar-top"><span id="inventoryProgressLabel">已售比例</span><b id="inventoryProgressValue">0%</b></div><div class="bar"><span id="inventoryProgressBar" style="width:0%"></span></div><p class="bar-note" id="inventoryProgressNote">新增品項後，這裡會顯示已售比例。</p></div>
+      <div class="section-head"><h3>最近交易</h3><button class="text-btn" data-action="go-sales">全部紀錄</button></div>
+      <div id="dashRecentSales"></div>
+    </section>
+
+    <section class="screen" id="screen-items">
+      <div class="heading"><div><div class="eyebrow">所有單件品項</div><h2>我的衣櫃</h2></div><button class="round-btn" data-action="add-item" aria-label="新增品項">＋</button></div>
+      <div class="search-wrap"><span>⌕</span><input class="search" id="itemSearch" type="search" placeholder="搜尋品項、尺寸、購入地點、買家 IG" /></div>
+      <div class="filter-row" id="itemFilters">
+        <button class="pill active" data-filter="all">全部</button><button class="pill" data-filter="available">待售</button><button class="pill" data-filter="in_bundle">套裝中</button><button class="pill" data-filter="sold">已售</button><button class="pill" data-filter="archived">封存</button>
+      </div>
+      <div id="itemsList"></div>
+    </section>
+
+    <section class="screen" id="screen-bundles">
+      <div class="heading"><div><div class="eyebrow">多件一起販售</div><h2>套裝管理</h2></div><button class="round-btn" data-action="add-bundle" aria-label="建立套裝">＋</button></div>
+      <div class="notice"><span class="notice-icon">◈</span><p>套裝售出後，裡面的品項會自動標記為已售，不能再單獨出售；若取消交易，品項會回到套裝中。</p></div>
+      <div id="bundlesList"></div>
+    </section>
+
+    <section class="screen" id="screen-sales">
+      <div class="heading"><div><div class="eyebrow">交易與每週結算</div><h2>銷售紀錄</h2></div><input class="month-control" id="salesMonth" type="month" aria-label="選擇交易月份" /></div>
+      <div class="summary-grid" style="margin-bottom:14px"><div class="stat hero"><span class="label">扣運費後收入</span><strong id="salesRevenue">$0</strong><span class="caption" id="salesCount">0 筆完成交易</span></div><div class="two-stats"><div class="stat"><span class="label">交易成本</span><strong id="salesCost">$0</strong></div><div class="stat"><span class="label">實現損益</span><strong id="salesProfit">$0</strong></div></div></div>
+      <div class="filter-row" id="salesFilters"><button class="pill active" data-sales-filter="completed">完成交易</button><button class="pill" data-sales-filter="cancelled">已取消</button><button class="pill" data-sales-filter="all">全部</button></div>
+      <div id="salesList"></div>
+      <div class="section-head"><h3>近半年每週結算</h3><span class="tiny muted">週一～週日</span></div>
+      <div class="weekly-list" id="weeklyList"></div>
+    </section>
+
+    <section class="screen" id="screen-settings">
+      <div class="heading"><div><div class="eyebrow">資料、安全與備份</div><h2>資料設定</h2></div></div>
+      <div class="setting-card"><div class="setting-title">安裝到 iPhone</div><p>用 Safari 開啟正式網址後，就能像 App 一樣放在主畫面並離線使用。</p><ol class="install-steps"><li>點 Safari 下方「分享」按鈕</li><li>選「加入主畫面」</li><li>從主畫面的 ★Melobook★ 開啟</li></ol></div>
+      <div class="setting-card"><div class="setting-title">資料保存方式</div><p>品項、交易與壓縮照片只存在這台裝置。App 會顯示近半年週結算，但不會自動刪除更舊的原始交易。</p><div class="setting-row"><div class="row-left"><b>目前資料量</b><small id="storageInfo">正在讀取…</small></div><button class="secondary-btn" data-action="refresh-storage">重新整理</button></div><div class="setting-row"><div class="row-left"><b>降低自動清除風險</b><small id="persistInfo">請求 iPhone 優先保留這個 App 的資料。</small></div><button class="secondary-btn" data-action="request-persist">啟用</button></div></div>
+      <div class="setting-card"><div class="setting-title">備份與還原</div><p>備份含品項、套裝、交易與全部照片，也能讀取衣本帳網頁版及 Windows Iteration-10 的資料檔。</p><div class="setting-row"><div class="row-left"><b>下載完整備份</b><small id="backupInfo">建議每週備份到 iCloud Drive。</small></div><button class="secondary-btn" data-action="export-backup">匯出</button></div><div class="setting-row"><div class="row-left"><b>從備份還原</b><small>匯入會先覆蓋目前資料，請先匯出一份保險。</small></div><button class="secondary-btn" data-action="import-backup">匯入</button></div></div>
+      <div class="setting-card"><div class="setting-title">測試資料</div><p>首次開啟可以載入示範資料。正式開始使用前，建議先清空後再輸入自己的帳目。</p><div class="setting-row"><div class="row-left"><b>載入示範資料</b><small>會清除目前資料，建立示範品項、套裝與交易。</small></div><button class="secondary-btn" data-action="load-demo">載入</button></div><div class="setting-row"><div class="row-left"><b>清空所有資料</b><small>包含照片、品項、套裝與交易；無法復原。</small></div><button class="danger-btn" data-action="clear-all">清空</button></div></div>
+      <div class="setting-card"><div class="setting-title">隱私提醒</div><p>網頁版無法提供原生 App 等級的 Face ID 鎖定，也不適合在共用電腦使用。請使用 iPhone 螢幕鎖定，並將備份檔保存到自己的 iCloud Drive 或私人位置。</p></div>
+      <p class="tiny muted" style="text-align:center;margin:18px 8px 0">★Melobook★ PWA・Iteration-01<br>自用資料不會上傳到任何伺服器</p>
+    </section>
+
+    <button class="fab" data-action="open-add-menu" aria-label="新增">＋</button>
+    <nav class="tabs" aria-label="主選單">
+      <button class="tab active" data-tab="dashboard"><span class="tab-icon">⌂</span><span>首頁</span></button><button class="tab" data-tab="items"><span class="tab-icon">♧</span><span>衣櫃</span></button><button class="tab" data-tab="bundles"><span class="tab-icon">▦</span><span>套裝</span></button><button class="tab" data-tab="sales"><span class="tab-icon">⌁</span><span>紀錄</span></button><button class="tab" data-tab="settings"><span class="tab-icon">⚙</span><span>資料</span></button>
+    </nav>
+  </main>
+
+  <div class="modal-backdrop" id="addMenuModal"><div class="sheet dialog"><div class="sheet-head"><h2>新增資料</h2><button class="close-btn" data-action="close-modal" data-modal="addMenuModal">×</button></div><div class="choice-list"><button class="choice" data-action="add-item"><span class="choice-icon">♧</span><span><b>新增單件品項</b><small>拍照並記錄成本、尺寸、購入地點與預售價。</small></span></button><button class="choice warm" data-action="add-bundle"><span class="choice-icon">▦</span><span><b>建立套裝</b><small>選擇兩件以上待售衣物，作為一組販售。</small></span></button></div></div></div>
+
+  <div class="modal-backdrop" id="itemModal"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2 id="itemModalTitle">新增品項</h2><button class="close-btn" data-action="close-modal" data-modal="itemModal">×</button></div><form id="itemForm"><input id="itemId" type="hidden" />
+    <div class="photo-box" id="itemPhotoBox"><input id="itemPhotoInput" type="file" accept="image/*" multiple /><div class="photo-placeholder"><span>⌑</span>拍照或選擇照片（最多 7 張）</div></div><div class="photo-count" id="photoCount">0 / 7 張・第一張為封面</div><div class="photo-strip" id="photoStrip"></div>
+    <div class="field"><label for="itemName">品項名稱 <span style="color:var(--danger)">*</span></label><input id="itemName" maxlength="60" required placeholder="例如：Vintage 格紋襯衫" /></div><div class="form-grid"><div class="field"><label for="itemCategory">品項類別</label><select id="itemCategory"><option>上衣</option><option>褲子</option><option>裙裝</option><option>洋裝</option><option>外套</option><option>套裝</option><option>鞋包</option><option>配件</option><option>其他</option></select></div><div class="field"><label for="itemSize">標示尺寸</label><input id="itemSize" maxlength="30" placeholder="例如：S / Free" /></div></div>
+    <div class="subsection-title">平量尺寸（cm）</div><div class="measure-grid" id="measurementFields"></div>
+    <div class="form-grid"><div class="field"><label for="itemCost">成本價格 <span style="color:var(--danger)">*</span></label><input id="itemCost" type="number" min="0" step="1" required inputmode="decimal" placeholder="0" /></div><div class="field"><label for="itemListPrice">預計售價</label><input id="itemListPrice" type="number" min="0" step="1" inputmode="decimal" placeholder="可留空" /></div></div><div class="field"><label for="itemLocation">購買地點</label><input id="itemLocation" maxlength="60" placeholder="例如：韓國東大門、古著市集" /></div>
+    <div class="subsection-title">上架管理</div><div class="form-grid"><div class="field"><label for="itemListingStatus">上架狀態</label><select id="itemListingStatus"><option>未上架</option><option>已上架</option><option>保留中</option><option>已下架</option></select></div><div class="field"><label for="itemMyShipUrl">賣貨便網址</label><input id="itemMyShipUrl" type="url" maxlength="300" placeholder="https://myship.7-11.com.tw/…" /></div></div><div class="field"><label for="itemListingDescription">貼文／商品說明</label><textarea id="itemListingDescription" maxlength="2000" placeholder="可先留空，再用上架助手自動產生"></textarea></div>
+    <div class="field"><label for="itemNote">備註</label><textarea id="itemNote" maxlength="500" placeholder="例如：瑕疵、材質、搭配想法…"></textarea></div><p class="form-note" id="itemEditNote"></p><button class="primary-btn full" type="submit">儲存品項</button></form></div></div>
+
+  <div class="modal-backdrop" id="itemDetailModal"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2>品項明細</h2><button class="close-btn" data-action="close-modal" data-modal="itemDetailModal">×</button></div><div id="itemDetailContent"></div></div></div>
+
+  <div class="modal-backdrop" id="bundleModal"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2 id="bundleModalTitle">建立套裝</h2><button class="close-btn" data-action="close-modal" data-modal="bundleModal">×</button></div><form id="bundleForm"><input id="bundleId" type="hidden" /><div class="field"><label for="bundleName">套裝名稱 <span style="color:var(--danger)">*</span></label><input id="bundleName" maxlength="60" required placeholder="例如：週末約會套裝" /></div><div class="form-grid"><div class="field"><label for="bundlePrice">建議售價</label><input id="bundlePrice" type="number" min="0" step="1" inputmode="decimal" placeholder="可留空" /></div><div class="field"><label for="bundleNote">套裝備註</label><input id="bundleNote" maxlength="120" placeholder="例如：兩件不拆售" /></div></div><div class="divider"></div><div class="field"><label>選擇品項 <span style="color:var(--danger)">*</span></label><span class="field-help">至少選 2 件。已售或其他套裝中的商品不能重複選取。</span></div><div id="bundleCandidates"></div><button class="primary-btn full" type="submit">儲存套裝</button></form></div></div>
+
+  <div class="modal-backdrop" id="bundleDetailModal"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2>套裝明細</h2><button class="close-btn" data-action="close-modal" data-modal="bundleDetailModal">×</button></div><div id="bundleDetailContent"></div></div></div>
+
+  <div class="modal-backdrop" id="saleModal"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2 id="saleModalTitle">完成售出</h2><button class="close-btn" data-action="close-modal" data-modal="saleModal">×</button></div><form id="saleForm"><input id="saleTargetType" type="hidden" /><input id="saleTargetId" type="hidden" /><div class="transaction-warning">系統預設每單運費 38 元。損益＝售價－運費－成本；交易完成後會保存當時資料快照。</div><div class="form-grid"><div class="field"><label for="salePrice">實際販售價格 <span style="color:var(--danger)">*</span></label><input id="salePrice" type="number" min="0" step="1" required inputmode="decimal" /></div><div class="field"><label for="saleShippingFee">運費</label><input id="saleShippingFee" type="number" min="0" step="1" inputmode="decimal" value="38" /></div></div><div class="form-grid"><div class="field"><label for="saleDate">售出日期 <span style="color:var(--danger)">*</span></label><input id="saleDate" type="date" required /></div><div class="field"><label for="saleBuyer">買家 IG 帳號</label><input id="saleBuyer" maxlength="80" placeholder="例如：@mina_shop" /></div></div><div class="field"><label for="saleNote">交易備註</label><textarea id="saleNote" maxlength="500" placeholder="例如：折扣、付款方式…"></textarea></div><button class="primary-btn full" type="submit">確認完成交易</button></form></div></div>
+
+  <div class="modal-backdrop" id="saleDetailModal"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2>交易明細</h2><button class="close-btn" data-action="close-modal" data-modal="saleDetailModal">×</button></div><div id="saleDetailContent"></div></div></div>
+
+  <div class="modal-backdrop" id="listingModal"><div class="sheet"><div class="handle"></div><div class="sheet-head"><h2>上架助手</h2><button class="close-btn" data-action="close-modal" data-modal="listingModal">×</button></div><input id="listingTargetType" type="hidden"><input id="listingTargetId" type="hidden"><div id="listingContent"></div></div></div>
+
+  <div class="modal-backdrop" id="welcomeModal"><div class="sheet dialog"><div class="sheet-head"><h2>歡迎來到 ★Melobook★</h2></div><p class="form-note" style="font-size:13px;margin-bottom:16px">這是 iPhone PWA Iteration-01：支援多照片、套裝、每單 38 元運費、每週結算與完整備份。可以先載入示範資料試玩。</p><div class="choice-list"><button class="choice" data-action="welcome-demo"><span class="choice-icon">✦</span><span><b>載入示範資料</b><small>一次測試單件、套裝、交易與週結算。</small></span></button><button class="choice warm" data-action="welcome-empty"><span class="choice-icon">＋</span><span><b>空白開始</b><small>直接輸入 remelo.room 的真實品項。</small></span></button></div></div></div>
+
+  <input id="importFileInput" type="file" accept="application/json,.json" class="hidden" />
+  <div class="snackbar" id="snackbar"></div>
+  <div class="loading" id="loading"><div class="load-inner"><div class="load-logo">★</div>正在打開 Melobook…</div></div>
+
+<script>
+(() => {
+  'use strict';
+  const APP_VERSION = 10;
+  const DB_NAME = 'melobook-pwa-iteration-01';
+  const DB_VERSION = 1;
+  const STORES = ['items','bundles','sales','photos','settings'];
+  const DEFAULT_SHIPPING = 38;
+  const MEASUREMENTS = {
+    '上衣':[['shoulder','肩寬'],['arm','臂圍'],['bust','胸圍'],['length','衣長']],
+    '褲子':[['waist','腰圍'],['hip','臀圍'],['length','褲長']],
+    '裙裝':[['waist','腰圍'],['hip','臀圍'],['length','裙長']],
+    '洋裝':[['shoulder','肩寬'],['arm','臂圍'],['bust','胸圍'],['waist','腰圍'],['hip','臀圍'],['length','衣長']],
+    '外套':[['shoulder','肩寬'],['arm','臂圍'],['bust','胸圍'],['waist','腰圍'],['length','衣長']],
+    '套裝':[['shoulder','肩寬'],['arm','臂圍'],['bust','胸圍'],['waist','腰圍'],['hip','臀圍'],['length','衣長']],
+    '鞋包':[['length','尺寸／長度']], '配件':[['length','尺寸／長度']], '其他':[['length','尺寸／長度']]
+  };
+  const $ = (selector, root=document) => root.querySelector(selector);
+  const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+  const state = { db:null, items:[], bundles:[], sales:[], settings:{onboarded:false,demoMode:false,lastBackupAt:null}, currentTab:'dashboard', itemFilter:'all', salesFilter:'completed', selectedMonth:localMonth(), selectedSaleMonth:localMonth(), photoUrls:new Map(), pendingPhotoEntries:[], pendingMeasurements:{} };
+
+  function localDate(){ const d=new Date(); const offset=d.getTimezoneOffset()*60000; return new Date(d.getTime()-offset).toISOString().slice(0,10); }
+  function localMonth(){ return localDate().slice(0,7); }
+  function uid(prefix){ return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,8)}`; }
+  function numberOrNull(value){ if(value===null || value===undefined || value==='') return null; const n=Number(value); return Number.isFinite(n)&&n>=0?Math.round(n):null; }
+  function money(value){ const n=Number(value||0); return `$${Math.round(n).toLocaleString('zh-TW')}`; }
+  function signedMoney(value){ const n=Number(value||0); return `${n>0?'+':''}${money(n)}`; }
+  function escapeHtml(value){ return String(value??'').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
+  function escapeAttr(value){ return escapeHtml(value).replace(/`/g,'&#96;'); }
+  function formatDate(value){ if(!value) return '未填日期'; const parts=String(value).slice(0,10).split('-'); return parts.length===3?`${parts[0]}/${parts[1]}/${parts[2]}`:String(value); }
+  function formatMonth(value){ if(!value) return '全部期間'; const [y,m]=value.split('-'); return `${y} 年 ${Number(m)} 月`; }
+  function sortByDateDesc(arr, key='soldDate'){ return [...arr].sort((a,b)=>String(b[key]||b.createdAt||'').localeCompare(String(a[key]||a.createdAt||''))); }
+  function isCurrentMonth(value, month){ return month==='all' || String(value||'').startsWith(month); }
+  function categoryEmoji(category){ return ({'上衣':'♧','褲子':'⌄','裙裝':'◒','洋裝':'◈','外套':'▱','套裝':'▦','鞋包':'◈','配件':'✦','其他':'◇'})[category] || '♧'; }
+  function normalizeDate(value){ if(!value) return localDate(); const match=String(value).match(/\d{4}-\d{2}-\d{2}/); return match?match[0]:localDate(); }
+  function saleShipping(sale){ const n=Number(sale?.shippingFee); return Number.isFinite(n)&&n>=0?n:DEFAULT_SHIPPING; }
+  function saleNet(sale){ return Number(sale?.salePrice||0)-saleShipping(sale); }
+  function saleProfit(sale){ return saleNet(sale)-Number(sale?.costTotal||0); }
+  function startOfWeek(value=localDate()){ const d=new Date(`${normalizeDate(value)}T12:00:00`); const day=(d.getDay()+6)%7; d.setDate(d.getDate()-day); return d.toISOString().slice(0,10); }
+  function addDays(value,days){ const d=new Date(`${normalizeDate(value)}T12:00:00`); d.setDate(d.getDate()+days); return d.toISOString().slice(0,10); }
+  function weekLabel(start){ return `${formatDate(start).slice(5)}～${formatDate(addDays(start,6)).slice(5)}`; }
+  function weeklySummaries(count=26){ const current=startOfWeek(); return Array.from({length:count},(_,index)=>{ const start=addDays(current,-index*7),end=addDays(start,6); const rows=completedSales().filter(s=>normalizeDate(s.soldDate)>=start&&normalizeDate(s.soldDate)<=end); const gross=rows.reduce((sum,s)=>sum+Number(s.salePrice||0),0),shipping=rows.reduce((sum,s)=>sum+saleShipping(s),0),cost=rows.reduce((sum,s)=>sum+Number(s.costTotal||0),0); return {start,end,count:rows.length,gross,shipping,cost,net:gross-shipping,profit:gross-shipping-cost}; }); }
+  function showToast(message){ const el=$('#snackbar'); el.textContent=message; el.classList.add('show'); clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>el.classList.remove('show'),2600); }
+  function openModal(id){ $('#'+id)?.classList.add('open'); }
+  function closeModal(id){ $('#'+id)?.classList.remove('open'); }
+  function closeAllModals(){ $$('.modal-backdrop.open').forEach(el=>el.classList.remove('open')); }
+
+  function openDb(){
+    return new Promise((resolve,reject)=>{
+      const request=indexedDB.open(DB_NAME,DB_VERSION);
+      request.onerror=()=>reject(request.error || new Error('無法開啟本機資料庫'));
+      request.onupgradeneeded=()=>{ const db=request.result; STORES.forEach(name=>{ if(!db.objectStoreNames.contains(name)){ db.createObjectStore(name,{keyPath:name==='settings'?'key':'id'}); } }); };
+      request.onsuccess=()=>resolve(request.result);
+    });
+  }
+  function dbRequest(storeName, mode, action){
+    return new Promise((resolve,reject)=>{
+      const tx=state.db.transaction(storeName,mode); const store=tx.objectStore(storeName); let result;
+      try { result=action(store); } catch(error){ reject(error); return; }
+      tx.oncomplete=()=>resolve(result?.result);
+      tx.onerror=()=>reject(tx.error || result?.error || new Error('資料儲存失敗'));
+      tx.onabort=()=>reject(tx.error || new Error('資料交易被中止'));
+    });
+  }
+  async function getAll(storeName){ return dbRequest(storeName,'readonly',store=>store.getAll()); }
+  async function getOne(storeName,key){ return dbRequest(storeName,'readonly',store=>store.get(key)); }
+  async function putOne(storeName,value){ return dbRequest(storeName,'readwrite',store=>store.put(value)); }
+  async function deleteOne(storeName,key){ return dbRequest(storeName,'readwrite',store=>store.delete(key)); }
+  async function clearStore(storeName){ return dbRequest(storeName,'readwrite',store=>store.clear()); }
+  async function clearAllStores(){
+    return new Promise((resolve,reject)=>{
+      const tx=state.db.transaction(STORES,'readwrite');
+      STORES.forEach(name=>tx.objectStore(name).clear());
+      tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error||new Error('清空資料失敗'));
+    });
+  }
+  async function loadState(){
+    const [items,bundles,sales,settingRecord] = await Promise.all([getAll('items'),getAll('bundles'),getAll('sales'),getOne('settings','app')]);
+    state.items=(Array.isArray(items)?items:[]).map(item=>({...item,photoIds:Array.isArray(item.photoIds)?item.photoIds:(item.photoId?[item.photoId]:[]),photoId:(Array.isArray(item.photoIds)?item.photoIds[0]:item.photoId)||null,listingStatus:item.listingStatus||'未上架',listingDescription:item.listingDescription||'',myShipUrl:item.myShipUrl||''}));
+    state.bundles=(Array.isArray(bundles)?bundles:[]).map(bundle=>({...bundle,listingStatus:bundle.listingStatus||'未上架',listingDescription:bundle.listingDescription||'',myShipUrl:bundle.myShipUrl||''}));
+    state.sales=(Array.isArray(sales)?sales:[]).map(sale=>{ const shippingFee=saleShipping(sale); return {...sale,shippingFee,netRevenue:Number(sale.salePrice||0)-shippingFee,profit:Number(sale.salePrice||0)-shippingFee-Number(sale.costTotal||0),soldDate:normalizeDate(sale.soldDate)}; });
+    state.settings={onboarded:false,demoMode:false,lastBackupAt:null,...(settingRecord?.value||{})};
+    await reconcileData();
+  }
+  async function saveSettings(){ await putOne('settings',{key:'app',value:state.settings}); }
+
+  function completedSales(){ return state.sales.filter(s=>s.status==='completed'); }
+  function saleForBundle(bundleId){ return completedSales().find(s=>s.type==='bundle' && s.targetId===bundleId) || null; }
+  function saleForItem(itemId){ return completedSales().find(s=>s.type==='item' && s.targetId===itemId || (s.type==='bundle' && Array.isArray(s.itemIds) && s.itemIds.includes(itemId))) || null; }
+  function bundleState(bundle){ if(bundle.archived) return 'archived'; return saleForBundle(bundle.id)?'sold':'active'; }
+  function activeBundleForItem(itemId){ return state.bundles.find(b=>bundleState(b)==='active' && Array.isArray(b.itemIds) && b.itemIds.includes(itemId)) || null; }
+  function itemState(item){ if(item.archived) return 'archived'; if(saleForItem(item.id)) return 'sold'; if(activeBundleForItem(item.id)) return 'in_bundle'; return 'available'; }
+  function itemSaleHistory(itemId){ return state.sales.filter(s=>Array.isArray(s.itemIds) && s.itemIds.includes(itemId)); }
+  function bundleItems(bundle){ return (bundle.itemIds||[]).map(id=>state.items.find(i=>i.id===id)).filter(Boolean); }
+  function costOfItems(items){ return items.reduce((sum,item)=>sum+Number(item.cost||0),0); }
+  function salesForMonth(month, includeCancelled=false){ return state.sales.filter(s=> (includeCancelled || s.status==='completed') && isCurrentMonth(s.soldDate||s.createdAt,month)); }
+  function statusLabel(status){ return ({available:'待售',in_bundle:'套裝中',sold:'已售',archived:'封存'})[status]||status; }
+  function statusClass(status){ return status==='in_bundle'?'bundle':status==='sold'?'sold':status==='archived'?'archived':''; }
+
+  async function reconcileData(){
+    const itemIds=new Set(state.items.map(i=>i.id));
+    const seen=new Set(); let changed=[];
+    for(const bundle of state.bundles){
+      const original=Array.isArray(bundle.itemIds)?bundle.itemIds:[];
+      let ids=[];
+      for(const id of original){
+        if(!itemIds.has(id)) continue;
+        if(!bundle.archived && seen.has(id)) continue;
+        ids.push(id); if(!bundle.archived) seen.add(id);
+      }
+      const nextArchived = bundle.archived || ids.length<2;
+      if(ids.join('|')!==original.join('|') || nextArchived!==!!bundle.archived){
+        bundle.itemIds=ids; bundle.archived=nextArchived; bundle.updatedAt=new Date().toISOString(); changed.push(bundle);
+      }
+    }
+    if(changed.length){ await Promise.all(changed.map(b=>putOne('bundles',b))); }
+  }
+
+  async function getPhotoUrl(photoId){
+    if(!photoId) return null;
+    if(state.photoUrls.has(photoId)) return state.photoUrls.get(photoId);
+    const record=await getOne('photos',photoId);
+    if(!record?.blob) return null;
+    const url=URL.createObjectURL(record.blob);
+    state.photoUrls.set(photoId,url); return url;
+  }
+  async function cleanupUnreferencedPhoto(photoId){
+    if(!photoId) return;
+    const inUse=state.items.some(i=>(i.photoIds||[i.photoId]).includes(photoId));
+    if(!inUse){ const url=state.photoUrls.get(photoId); if(url) URL.revokeObjectURL(url); state.photoUrls.delete(photoId); await deleteOne('photos',photoId); }
+  }
+  function photoMarkup(photoId, category='上衣', extraClass=''){
+    const fallback=categoryEmoji(category); return `<div class="thumb ${extraClass}">${photoId?`<img data-photo-id="${escapeAttr(photoId)}" alt="品項照片">`:`<span>${fallback}</span>`}</div>`;
+  }
+  async function hydratePhotos(root=document){
+    const images=$$('img[data-photo-id]',root);
+    await Promise.all(images.map(async img=>{ try{ const url=await getPhotoUrl(img.dataset.photoId); if(url && img.isConnected) img.src=url; }catch(e){ console.warn(e); } }));
+  }
+  async function preparePhoto(file){
+    if(!file) return null;
+    const maxSide=1280, quality=.78;
+    const image=await new Promise((resolve,reject)=>{ const url=URL.createObjectURL(file); const img=new Image(); img.onload=()=>{URL.revokeObjectURL(url);resolve(img)}; img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('圖片無法讀取'))}; img.src=url; });
+    const scale=Math.min(1,maxSide/Math.max(image.naturalWidth||image.width,image.naturalHeight||image.height));
+    const width=Math.max(1,Math.round((image.naturalWidth||image.width)*scale)); const height=Math.max(1,Math.round((image.naturalHeight||image.height)*scale));
+    const canvas=document.createElement('canvas'); canvas.width=width; canvas.height=height; const ctx=canvas.getContext('2d'); ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,width,height); ctx.drawImage(image,0,0,width,height);
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+    if(!blob) throw new Error('照片壓縮失敗');
+    return new Blob([blob],{type:'image/jpeg'});
+  }
+  async function renderPhotoEditor(){
+    const strip=$('#photoStrip'),count=$('#photoCount'); if(!strip||!count)return;
+    count.textContent=`${state.pendingPhotoEntries.length} / 7 張・第一張為封面`;
+    const rows=[];
+    for(let index=0;index<state.pendingPhotoEntries.length;index++){ const entry=state.pendingPhotoEntries[index]; const url=entry.previewUrl||(entry.id?await getPhotoUrl(entry.id):''); rows.push(`<div class="photo-tile ${index===0?'primary':''}" data-photo-index="${index}"><img src="${escapeAttr(url||'')}" alt="品項照片 ${index+1}"><button type="button" data-action="remove-edit-photo" data-index="${index}" aria-label="移除照片">×</button>${index===0?'<span class="cover">封面</span>':`<button type="button" class="cover" data-action="make-primary-photo" data-index="${index}">設封面</button>`}</div>`); }
+    strip.innerHTML=rows.join('');
+  }
+  function bindPhotoInput(){ $('#itemPhotoInput')?.addEventListener('change',handlePhotoInput); }
+  async function handlePhotoInput(event){
+    const files=[...(event.target.files||[])]; if(!files.length) return;
+    try{
+      const slots=Math.max(0,7-state.pendingPhotoEntries.length); if(!slots){showToast('最多只能放 7 張照片');return;}
+      for(const file of files.slice(0,slots)){ const blob=await preparePhoto(file); state.pendingPhotoEntries.push({id:null,blob,previewUrl:URL.createObjectURL(blob)}); }
+      event.target.value=''; await renderPhotoEditor(); showToast(`已準備 ${state.pendingPhotoEntries.length} 張照片`);
+    }catch(error){ console.error(error); showToast('照片處理失敗，請換一張再試'); }
+  }
+  async function removeEditingPhoto(index){ const entry=state.pendingPhotoEntries[index]; if(!entry)return; if(entry.previewUrl)URL.revokeObjectURL(entry.previewUrl);state.pendingPhotoEntries.splice(index,1);await renderPhotoEditor(); }
+  async function makePrimaryPhoto(index){ if(index<=0||index>=state.pendingPhotoEntries.length)return; const [entry]=state.pendingPhotoEntries.splice(index,1);state.pendingPhotoEntries.unshift(entry);await renderPhotoEditor(); }
+
+  function renderAll(){
+    renderDashboard(); renderItems(); renderBundles(); renderSales(); renderSettings(); hydratePhotos(); refreshStorage(false); updateTopbar();
+  }
+  function updateTopbar(){ $('#todayTop').textContent=`★Melobook★・${formatDate(localDate())}`; }
+  function renderDashboard(){
+    $('#dashboardMonth').value=state.selectedMonth;
+    const reportSales=salesForMonth(state.selectedMonth);
+    const revenue=reportSales.reduce((s,r)=>s+saleNet(r),0); const profit=reportSales.reduce((s,r)=>s+saleProfit(r),0);
+    const activeItems=state.items.filter(i=>['available','in_bundle'].includes(itemState(i)));
+    const available=state.items.filter(i=>itemState(i)==='available'); const bundled=state.items.filter(i=>itemState(i)==='in_bundle');
+    const inventoryCost=costOfItems(activeItems); const totalTracked=state.items.filter(i=>!i.archived).length; const sold=state.items.filter(i=>itemState(i)==='sold').length; const pct=totalTracked?Math.round(sold/totalTracked*100):0; const totalProfit=completedSales().reduce((sum,sale)=>sum+saleProfit(sale),0);
+    $('#monthRevenueLabel').textContent=`${formatMonth(state.selectedMonth)}營收`;
+    $('#dashRevenue').textContent=money(revenue); $('#dashSalesCount').textContent=`${reportSales.length} 筆・已扣每單運費`;
+    $('#dashProfit').textContent=signedMoney(profit); $('#dashProfit').style.color=profit<0?'#b34f49':'';
+    $('#dashInventoryCost').textContent=money(inventoryCost); $('#dashTotalProfit').textContent=signedMoney(totalProfit); $('#dashTotalProfit').className=totalProfit<0?'negative':'positive'; $('#dashAvailableCount').textContent=`${available.length} 件`; $('#dashBundleCount').textContent=`${bundled.length} 件`;
+    $('#inventoryProgressValue').textContent=`${pct}%`; $('#inventoryProgressBar').style.width=`${pct}%`;
+    $('#inventoryProgressLabel').textContent='已售比例'; $('#inventoryProgressNote').textContent=totalTracked?`目前共 ${totalTracked} 件未封存品項，已售出 ${sold} 件；套裝中 ${bundled.length} 件。`:'新增品項後，這裡會顯示已售比例。';
+    $('#demoBanner').innerHTML=state.settings.demoMode?`<div class="notice"><span class="notice-icon">✦</span><p>目前載入的是示範資料。正式開始前，請先到「資料」清空資料。</p><button data-action="go-settings">前往</button></div>`:'';
+    const recent=sortByDateDesc(completedSales()).slice(0,4); const el=$('#dashRecentSales');
+    el.innerHTML=recent.length?recent.map((sale,index)=>saleCard(sale,index)).join(''):`<div class="empty"><strong>還沒有交易紀錄</strong>售出後建立交易，這裡會自動顯示最近的收支與損益。</div>`;
+    const week=weeklySummaries(1)[0]; $('#currentWeekCard').innerHTML=`<div class="week-card-top"><div><small>本週 ${weekLabel(week.start)}</small><strong>${money(week.net)}</strong></div><div style="text-align:right"><small>本週損益</small><strong class="week-profit">${signedMoney(week.profit)}</strong></div></div><div class="week-meta">${week.count} 單・售價 ${money(week.gross)}－運費 ${money(week.shipping)}－成本 ${money(week.cost)}</div>`;
+  }
+  function saleCard(sale,index=0){
+    const first=sale.snapshots?.[0]||{}; const profit=saleProfit(sale); const cls=index%3===1?'warm':index%3===2?'lilac':'';
+    return `<article class="sale-card ${sale.status==='cancelled'?'cancelled':''}" data-action="open-sale-detail" data-id="${escapeAttr(sale.id)}">${photoMarkup(first.photoId,first.category||'上衣',cls)}<div class="sale-main"><div class="sale-name">${escapeHtml(sale.displayName||'未命名交易')}</div><div class="sale-sub">${formatDate(sale.soldDate)}${sale.buyer?` ・ ${escapeHtml(sale.buyer)}`:''}</div><div class="sale-sub">運費 ${money(saleShipping(sale))} ・ 成本 ${money(sale.costTotal)}</div></div><div class="sale-price">${money(sale.salePrice)}<span class="profit ${profit<0?'negative':''}">${signedMoney(profit)}</span></div></article>`;
+  }
+  function renderItems(){
+    const q=($('#itemSearch')?.value||'').trim().toLowerCase();
+    const rows=state.items.filter(item=>{
+      const status=itemState(item); if(state.itemFilter!=='all' && status!==state.itemFilter) return false;
+      const bundle=activeBundleForItem(item.id); const sale=saleForItem(item.id);
+      const hay=[item.name,item.category,item.size,item.purchaseLocation,item.note,bundle?.name,sale?.buyer].filter(Boolean).join(' ').toLowerCase(); return hay.includes(q);
+    }).sort((a,b)=>String(b.updatedAt||b.createdAt||'').localeCompare(String(a.updatedAt||a.createdAt||'')));
+    const el=$('#itemsList');
+    el.innerHTML=rows.length?rows.map((item,index)=>itemCard(item,index)).join(''):`<div class="empty"><strong>${state.itemFilter==='all'?'還沒有符合的品項':'這個分類暫時沒有品項'}</strong>${state.itemFilter==='all'?'按右上角＋，先新增第一件衣服吧。':'可以切換分類或清除搜尋條件。'}</div>`;
+  }
+  function itemCard(item,index){
+    const status=itemState(item); const sale=saleForItem(item.id); const bundle=activeBundleForItem(item.id); const displayPrice=status==='sold'?sale?.salePrice:item.listPrice; const profit=status==='sold'?saleProfit(sale):null;
+    const cls=index%3===1?'warm':index%3===2?'lilac':'';
+    return `<article class="card item-card" data-action="open-item" data-id="${escapeAttr(item.id)}">${photoMarkup(item.photoId,item.category,cls)}<div><div class="item-top"><div class="item-name">${escapeHtml(item.name)}</div><span class="status-chip ${statusClass(status)}">${statusLabel(status)}</span></div><div class="tags"><span class="tag">${escapeHtml(item.category||'其他')}</span>${item.size?`<span class="tag">${escapeHtml(item.size)}</span>`:''}<span class="tag">${escapeHtml(item.listingStatus||'未上架')}</span>${bundle?`<span class="tag">${escapeHtml(bundle.name)}</span>`:''}</div><div class="item-bottom"><div class="price-block">成本<b>${money(item.cost)}</b></div><div class="price-block">${status==='sold'?'售出':'預售'}<b>${displayPrice===null||displayPrice===undefined?'—':money(displayPrice)}</b></div>${profit!==null?`<div class="profit-small ${profit<0?'negative':''}">${signedMoney(profit)}</div>`:`<div class="profit-small muted">›</div>`}</div></div></article>`;
+  }
+  function renderBundles(){
+    const visible=[...state.bundles].sort((a,b)=>{const order={active:0,sold:1,archived:2}; return order[bundleState(a)]-order[bundleState(b)] || String(b.updatedAt||'').localeCompare(String(a.updatedAt||''));});
+    const el=$('#bundlesList'); el.innerHTML=visible.length?visible.map(bundleCard).join(''):`<div class="empty"><strong>還沒有套裝組合</strong>點右上角＋，從待售品項選擇至少兩件建立套裝。</div>`;
+  }
+  function bundleCard(bundle){
+    const items=bundleItems(bundle); const st=bundleState(bundle); const sale=saleForBundle(bundle.id); const cost=st==='sold'?Number(sale?.costTotal||0):costOfItems(items); const price=st==='sold'?sale?.salePrice:bundle.suggestedPrice; const profit=st==='sold'?saleProfit(sale):null;
+    const stack=items.slice(0,5).map(item=>`<div class="mini">${item.photoId?`<img data-photo-id="${escapeAttr(item.photoId)}" alt="">`:categoryEmoji(item.category)}</div>`).join('');
+    return `<article class="bundle-card" data-action="open-bundle" data-id="${escapeAttr(bundle.id)}"><div class="bundle-head"><div><div class="bundle-name">${escapeHtml(bundle.name)}</div><div class="bundle-meta">${items.length} 件 ・ 成本 ${money(cost)} ・ ${escapeHtml(bundle.listingStatus||'未上架')}${st==='sold'&&sale?.soldDate?` ・ ${formatDate(sale.soldDate)}`:''}</div></div><div><div class="bundle-price">${price===null||price===undefined?'—':money(price)}</div><div class="status-chip ${st==='sold'?'sold':st==='archived'?'archived':'bundle'}" style="margin-top:5px">${st==='active'?'待販售':st==='sold'?'已售':'封存'}</div></div></div><div class="stack">${stack}</div><div class="bundle-foot"><span class="profit-small ${profit!==null&&profit<0?'negative':''}">${profit===null?(st==='archived'?'已解除，可永久刪除':'尚未售出'):`損益 ${signedMoney(profit)}`}</span>${st==='active'?`<button class="outline-btn warm" data-action="open-sell-bundle" data-id="${escapeAttr(bundle.id)}">標記售出</button>`:`<button class="text-btn" data-action="open-bundle" data-id="${escapeAttr(bundle.id)}">查看明細</button>`}</div></article>`;
+  }
+  function renderSales(){
+    $('#salesMonth').value=state.selectedSaleMonth;
+    const selected=salesForMonth(state.selectedSaleMonth, true).filter(s=>state.salesFilter==='all'||s.status===state.salesFilter);
+    const completed=selected.filter(s=>s.status==='completed'); const revenue=completed.reduce((sum,s)=>sum+saleNet(s),0); const cost=completed.reduce((sum,s)=>sum+Number(s.costTotal||0),0); const profit=completed.reduce((sum,s)=>sum+saleProfit(s),0);
+    $('#salesRevenue').textContent=money(revenue); $('#salesCount').textContent=`${completed.length} 筆・已扣運費`; $('#salesCost').textContent=money(cost); $('#salesProfit').textContent=signedMoney(profit); $('#salesProfit').style.color=profit<0?'#a33d2f':'';
+    const list=sortByDateDesc(selected); const el=$('#salesList'); el.innerHTML=list.length?list.map((sale,index)=>saleCard(sale,index)).join(''):`<div class="empty"><strong>沒有${state.salesFilter==='cancelled'?'已取消':'符合條件'}的交易</strong>調整月份或篩選方式後再看看。</div>`;
+    const weeks=weeklySummaries(26); $('#weeklyList').innerHTML=weeks.map((week,index)=>`<article class="weekly-row"><div class="weekly-row-top"><b>${index===0?'本週・':''}${weekLabel(week.start)}</b><strong>${signedMoney(week.profit)}</strong></div><p>${week.count} 單・售價 ${money(week.gross)}－運費 ${money(week.shipping)}＝收入 ${money(week.net)}；成本 ${money(week.cost)}</p></article>`).join('');
+  }
+  function renderSettings(){ const itemCount=state.items.length, bundleCount=state.bundles.length, salesCount=state.sales.length; const el=$('#storageInfo'); if(el && el.dataset.ready!=='true') el.textContent=`${itemCount} 個品項・${bundleCount} 組套裝・${salesCount} 筆交易`; const backup=$('#backupInfo'); if(backup)backup.textContent=state.settings.lastBackupAt?`上次備份：${formatDate(state.settings.lastBackupAt)}・建議每週備份到 iCloud Drive。`:'尚未備份・建議現在先匯出一份到 iCloud Drive。'; }
+
+  function showTab(tab){ state.currentTab=tab; $$('.screen').forEach(el=>el.classList.toggle('active',el.id===`screen-${tab}`)); $$('.tab').forEach(el=>el.classList.toggle('active',el.dataset.tab===tab)); if(tab==='settings') refreshStorage(false); window.scrollTo({top:0,behavior:'smooth'}); }
+  function renderMeasurementFields(category,values=state.pendingMeasurements){
+    state.pendingMeasurements={...state.pendingMeasurements,...values}; const fields=MEASUREMENTS[category]||MEASUREMENTS['其他']; const root=$('#measurementFields'); if(!root)return;
+    root.innerHTML=fields.map(([key,label])=>`<div class="field"><label for="measure_${key}">${label}</label><input id="measure_${key}" data-measure="${key}" type="number" min="0" step="0.1" inputmode="decimal" value="${escapeAttr(state.pendingMeasurements[key]||'')}" placeholder="cm"></div>`).join('');
+    $$('[data-measure]',root).forEach(input=>input.addEventListener('input',()=>{state.pendingMeasurements[input.dataset.measure]=input.value;}));
+  }
+  function resetItemForm(){
+    state.pendingPhotoEntries.forEach(entry=>{if(entry.previewUrl)URL.revokeObjectURL(entry.previewUrl);}); state.pendingPhotoEntries=[]; state.pendingMeasurements={}; $('#itemForm').reset(); $('#itemId').value=''; $('#itemModalTitle').textContent='新增品項'; $('#itemEditNote').textContent=''; renderMeasurementFields('上衣'); renderPhotoEditor();
+  }
+  async function openItemForm(id=null){
+    closeAllModals(); resetItemForm();
+    if(id){ const item=state.items.find(i=>i.id===id); if(!item){showToast('找不到這個品項');return;} $('#itemModalTitle').textContent='編輯品項'; $('#itemId').value=item.id; $('#itemName').value=item.name||''; $('#itemCategory').value=item.category||'其他'; $('#itemSize').value=item.size||''; $('#itemCost').value=item.cost??0; $('#itemListPrice').value=item.listPrice??''; $('#itemLocation').value=item.purchaseLocation||''; $('#itemNote').value=item.note||''; $('#itemListingStatus').value=item.listingStatus||'未上架'; $('#itemListingDescription').value=item.listingDescription||''; $('#itemMyShipUrl').value=item.myShipUrl||'';
+      state.pendingMeasurements={shoulder:item.shoulder||'',arm:item.arm||'',bust:item.bust||'',waist:item.waist||'',hip:item.hip||'',length:item.length||''}; renderMeasurementFields(item.category||'其他'); state.pendingPhotoEntries=(item.photoIds||[item.photoId]).filter(Boolean).map(photoId=>({id:photoId,blob:null,previewUrl:null})); await renderPhotoEditor();
+      const history=itemSaleHistory(item.id); $('#itemEditNote').textContent=history.length?'此品項已有交易歷史；修改現在資料不會回頭改掉舊交易的成本或損益。':'';
+    }
+    openModal('itemModal');
+  }
+  async function saveItem(event){
+    event.preventDefault(); const id=$('#itemId').value; const old=id?state.items.find(i=>i.id===id):null; const name=$('#itemName').value.trim(); const cost=numberOrNull($('#itemCost').value);
+    if(!name){showToast('請填寫品項名稱');return;} if(cost===null){showToast('請填寫 0 以上的成本價格');return;}
+    const oldPhotoIds=(old?.photoIds||[old?.photoId]).filter(Boolean); const newPhotoIds=[];
+    try{
+      for(const entry of state.pendingPhotoEntries){ if(entry.id){newPhotoIds.push(entry.id);}else if(entry.blob){const photoId=uid('photo');await putOne('photos',{id:photoId,blob:entry.blob,createdAt:new Date().toISOString()});newPhotoIds.push(photoId);} }
+      const item={ id:id||uid('item'), name, category:$('#itemCategory').value||'其他', size:$('#itemSize').value.trim(), shoulder:String(state.pendingMeasurements.shoulder||''),arm:String(state.pendingMeasurements.arm||''),bust:String(state.pendingMeasurements.bust||''),waist:String(state.pendingMeasurements.waist||''),hip:String(state.pendingMeasurements.hip||''),length:String(state.pendingMeasurements.length||''),cost, listPrice:numberOrNull($('#itemListPrice').value), purchaseLocation:$('#itemLocation').value.trim(), note:$('#itemNote').value.trim(), photoIds:newPhotoIds,photoId:newPhotoIds[0]||null,listingStatus:$('#itemListingStatus').value||'未上架',listingDescription:$('#itemListingDescription').value.trim(),myShipUrl:$('#itemMyShipUrl').value.trim(),listingUpdatedAt:old?.listingUpdatedAt||null, archived:old?.archived||false, createdAt:old?.createdAt||new Date().toISOString(), updatedAt:new Date().toISOString() };
+      await putOne('items',item);
+      if(old){ state.items=state.items.map(i=>i.id===id?item:i); } else { state.items.unshift(item); }
+      for(const photoId of oldPhotoIds.filter(photoId=>!newPhotoIds.includes(photoId)))await cleanupUnreferencedPhoto(photoId);
+      state.pendingPhotoEntries.forEach(entry=>{if(entry.previewUrl)URL.revokeObjectURL(entry.previewUrl);}); state.pendingPhotoEntries=[]; closeModal('itemModal'); renderAll(); showToast(old?'品項已更新':'已新增品項');
+    }catch(error){ console.error(error); for(const photoId of newPhotoIds.filter(photoId=>!oldPhotoIds.includes(photoId)))await cleanupUnreferencedPhoto(photoId); showToast(error?.name==='QuotaExceededError'?'儲存空間不足，請先備份並刪除不需要的照片。':'儲存失敗，請再試一次'); }
+  }
+  function openItemDetail(id){ const item=state.items.find(i=>i.id===id); if(!item){showToast('找不到這個品項');return;} const status=itemState(item); const sale=saleForItem(item.id); const bundle=activeBundleForItem(item.id); const history=itemSaleHistory(item.id);
+    const photo=photoMarkup(item.photoId,item.category); const currentValue=status==='sold'?sale?.salePrice:item.listPrice; const statusText=statusLabel(status);
+    let statusInfo=status==='available'?'可單獨販售':status==='in_bundle'?`目前在「${escapeHtml(bundle?.name||'套裝')}」中`:status==='sold'?`已在 ${formatDate(sale?.soldDate)} 售出`:'已封存，不會出現在待售庫存';
+    let primary=''; if(status==='available') primary=`<button class="primary-btn" data-action="open-sell-item" data-id="${escapeAttr(item.id)}">標記售出</button>`; else if(status==='in_bundle') primary=`<button class="primary-btn" data-action="open-bundle" data-id="${escapeAttr(bundle?.id||'')}">查看套裝</button>`; else if(status==='sold') primary=`<button class="primary-btn" data-action="open-sale-detail" data-id="${escapeAttr(sale?.id||'')}">查看交易</button>`; else primary=`<button class="primary-btn" data-action="restore-item" data-id="${escapeAttr(item.id)}">恢復到待售</button>`;
+    const canArchive=status==='available'; const canDelete=!history.some(s=>s.status==='completed')&&!activeBundleForItem(item.id); const measures=(MEASUREMENTS[item.category]||MEASUREMENTS['其他']).filter(([key])=>item[key]).map(([key,label])=>`${label} ${escapeHtml(item[key])} cm`).join('・');
+    $('#itemDetailContent').innerHTML=`<div class="detail-hero">${photo}<div><div class="detail-title">${escapeHtml(item.name)}</div><div class="detail-sub"><span class="status-chip ${statusClass(status)}">${statusText}</span> <span class="listing-chip ${item.listingStatus==='已上架'?'published':''}">${escapeHtml(item.listingStatus||'未上架')}</span><br>${statusInfo}・${(item.photoIds||[]).length} 張照片</div></div></div><div class="detail-grid"><div class="detail-box"><small>成本價格</small><b>${money(item.cost)}</b></div><div class="detail-box"><small>${status==='sold'?'實際售價':'預計售價'}</small><b>${currentValue===null||currentValue===undefined?'—':money(currentValue)}</b></div><div class="detail-box"><small>標示尺寸</small><b>${escapeHtml(item.size||'未填')}</b></div><div class="detail-box"><small>購入地點</small><b>${escapeHtml(item.purchaseLocation||'未填')}</b></div></div>${measures?`<div class="detail-section"><h3>平量尺寸</h3><p>${measures}</p></div>`:''}${item.note?`<div class="detail-section"><h3>備註</h3><p>${escapeHtml(item.note)}</p></div>`:''}${history.length?`<div class="detail-section"><h3>關聯交易</h3><div class="wide-list">${history.map(s=>`<div class="history-row"><b>${escapeHtml(s.displayName||'交易')}</b><div class="small">${s.status==='completed'?'完成':'已取消'} ・ ${formatDate(s.soldDate)} ・ ${money(s.salePrice)} ・ 損益 ${signedMoney(saleProfit(s))}</div></div>`).join('')}</div></div>`:''}<div class="actions-row">${primary}<button class="secondary-btn" data-action="edit-item" data-id="${escapeAttr(item.id)}">編輯</button></div><div class="actions-row"><button class="secondary-btn" style="flex:1" data-action="listing-assistant" data-type="item" data-id="${escapeAttr(item.id)}">上架助手</button></div>${canArchive?`<div class="actions-row"><button class="danger-btn" style="flex:1" data-action="archive-item" data-id="${escapeAttr(item.id)}">封存品項</button>${canDelete?`<button class="danger-btn" style="flex:1" data-action="delete-item" data-id="${escapeAttr(item.id)}">永久刪除</button>`:''}</div>`:''}${status==='archived'&&canDelete?`<div class="actions-row"><button class="danger-btn" style="flex:1" data-action="delete-item" data-id="${escapeAttr(item.id)}">永久刪除</button></div>`:''}`;
+    openModal('itemDetailModal'); hydratePhotos($('#itemDetailContent'));
+  }
+  async function archiveItem(id){ const item=state.items.find(i=>i.id===id); if(!item) return; if(itemState(item)!=='available'){showToast('只有待售且未加入套裝的品項可以封存');return;} if(!confirm(`要封存「${item.name}」嗎？封存後不會出現在待售清單。`))return; item.archived=true;item.updatedAt=new Date().toISOString();await putOne('items',item);closeModal('itemDetailModal');renderAll();showToast('品項已封存'); }
+  async function restoreItem(id){const item=state.items.find(i=>i.id===id);if(!item)return;item.archived=false;item.updatedAt=new Date().toISOString();await putOne('items',item);closeModal('itemDetailModal');renderAll();showToast('品項已恢復為待售');}
+  async function deleteItem(id){const item=state.items.find(i=>i.id===id);if(!item)return;if(itemSaleHistory(id).some(s=>s.status==='completed')||activeBundleForItem(id)){showToast('仍在販售套裝或完成交易中的品項不能刪除');return;}if(!confirm(`確定永久刪除「${item.name}」嗎？已取消交易會保留快照。`))return;for(const bundle of state.bundles.filter(b=>(b.itemIds||[]).includes(id))){bundle.itemIds=bundle.itemIds.filter(itemId=>itemId!==id);bundle.archived=true;bundle.updatedAt=new Date().toISOString();await putOne('bundles',bundle);}await deleteOne('items',id);state.items=state.items.filter(i=>i.id!==id);for(const photoId of (item.photoIds||[item.photoId]).filter(Boolean))await cleanupUnreferencedPhoto(photoId);closeModal('itemDetailModal');renderAll();showToast('品項已刪除');}
+
+  function bundleCandidateMarkup(items, selectedIds){ return items.map((item,index)=>`<label class="candidate"><input type="checkbox" value="${escapeAttr(item.id)}" ${selectedIds.includes(item.id)?'checked':''}><span>${photoMarkup(item.photoId,item.category,index%2?'warm':'')}</span><span><span class="candidate-name">${escapeHtml(item.name)}</span><span class="candidate-meta">${escapeHtml(item.size||'未填尺寸')} ・ 成本 ${money(item.cost)}</span></span></label>`).join(''); }
+  function openBundleForm(id=null){
+    closeAllModals(); $('#bundleForm').reset(); $('#bundleId').value=''; $('#bundleModalTitle').textContent='建立套裝'; let existing=null; if(id){ existing=state.bundles.find(b=>b.id===id); if(!existing||bundleState(existing)!=='active'){showToast('已售或封存套裝不能直接修改');return;} $('#bundleId').value=id;$('#bundleModalTitle').textContent='編輯套裝';$('#bundleName').value=existing.name||'';$('#bundlePrice').value=existing.suggestedPrice??'';$('#bundleNote').value=existing.note||''; }
+    const selected=existing?.itemIds||[]; const candidates=state.items.filter(item=>{const st=itemState(item); return st==='available'||selected.includes(item.id);}); $('#bundleCandidates').innerHTML=candidates.length?bundleCandidateMarkup(candidates,selected):`<div class="empty"><strong>沒有可加入的待售品項</strong>請先新增至少兩件待售品項。</div>`; openModal('bundleModal'); hydratePhotos($('#bundleCandidates'));
+  }
+  async function saveBundle(event){ event.preventDefault(); const id=$('#bundleId').value; const existing=id?state.bundles.find(b=>b.id===id):null; const selected=$$('#bundleCandidates input:checked').map(input=>input.value); const name=$('#bundleName').value.trim(); if(!name){showToast('請填寫套裝名稱');return;} if(selected.length<2){showToast('請至少選擇 2 件品項');return;}
+    const allowed=selected.every(itemId=>{ const st=itemState(state.items.find(i=>i.id===itemId)); return st==='available'||(existing?.itemIds||[]).includes(itemId); }); if(!allowed){showToast('選取的品項狀態已變更，請重新開啟套裝');return;}
+    const bundle={id:id||uid('bundle'),name,itemIds:[...new Set(selected)],suggestedPrice:numberOrNull($('#bundlePrice').value),note:$('#bundleNote').value.trim(),listingStatus:existing?.listingStatus||'未上架',listingDescription:existing?.listingDescription||'',myShipUrl:existing?.myShipUrl||'',listingUpdatedAt:existing?.listingUpdatedAt||null,archived:false,createdAt:existing?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()}; await putOne('bundles',bundle); if(existing) state.bundles=state.bundles.map(b=>b.id===id?bundle:b); else state.bundles.unshift(bundle); closeModal('bundleModal');renderAll();showToast(existing?'套裝已更新':'套裝已建立'); }
+  function openBundleDetail(id){const bundle=state.bundles.find(b=>b.id===id);if(!bundle){showToast('找不到這組套裝');return;}const items=bundleItems(bundle),st=bundleState(bundle),sale=saleForBundle(id),cost=st==='sold'?sale.costTotal:costOfItems(items); const price=st==='sold'?sale.salePrice:bundle.suggestedPrice;
+    const itemRows=items.map(item=>`<div class="history-row"><b>${escapeHtml(item.name)}</b><div class="small">${escapeHtml(item.size||'未填尺寸')} ・ 成本 ${money(item.cost)} ・ ${statusLabel(itemState(item))}</div></div>`).join('');
+    let mainAction=st==='active'?`<button class="primary-btn" data-action="open-sell-bundle" data-id="${escapeAttr(bundle.id)}">標記套裝售出</button>`:st==='sold'?`<button class="primary-btn" data-action="open-sale-detail" data-id="${escapeAttr(sale?.id||'')}">查看交易</button>`:`<button class="primary-btn" data-action="restore-bundle" data-id="${escapeAttr(bundle.id)}">恢復套裝</button>`;
+    const canDelete=!state.sales.some(s=>s.type==='bundle'&&s.targetId===bundle.id&&s.status==='completed'); $('#bundleDetailContent').innerHTML=`<div class="detail-hero"><div class="thumb">▦</div><div><div class="detail-title">${escapeHtml(bundle.name)}</div><div class="detail-sub"><span class="status-chip ${st==='active'?'bundle':st==='sold'?'sold':'archived'}">${st==='active'?'待販售':st==='sold'?'已售':'封存'}</span> <span class="listing-chip ${bundle.listingStatus==='已上架'?'published':''}">${escapeHtml(bundle.listingStatus||'未上架')}</span><br>${items.length} 件品項 ・ 成本 ${money(cost)}</div></div></div><div class="detail-grid"><div class="detail-box"><small>${st==='sold'?'實際售價':'建議售價'}</small><b>${price===null||price===undefined?'—':money(price)}</b></div><div class="detail-box"><small>${st==='sold'?'套裝損益':'品項件數'}</small><b>${st==='sold'?signedMoney(saleProfit(sale)):`${items.length} 件`}</b></div></div>${bundle.note?`<div class="detail-section"><h3>套裝備註</h3><p>${escapeHtml(bundle.note)}</p></div>`:''}<div class="detail-section"><h3>包含品項</h3><div class="wide-list">${itemRows}</div></div><div class="actions-row">${mainAction}${st==='active'?`<button class="secondary-btn" data-action="edit-bundle" data-id="${escapeAttr(bundle.id)}">編輯</button>`:''}</div><div class="actions-row"><button class="secondary-btn" style="flex:1" data-action="listing-assistant" data-type="bundle" data-id="${escapeAttr(bundle.id)}">上架助手</button></div>${st==='active'?`<div class="actions-row"><button class="danger-btn" style="flex:1" data-action="archive-bundle" data-id="${escapeAttr(bundle.id)}">解除並封存套裝</button>${canDelete?`<button class="danger-btn" style="flex:1" data-action="delete-bundle" data-id="${escapeAttr(bundle.id)}">永久刪除</button>`:''}</div>`:''}${st==='archived'&&canDelete?`<div class="actions-row"><button class="danger-btn" style="flex:1" data-action="delete-bundle" data-id="${escapeAttr(bundle.id)}">永久刪除套裝</button></div>`:''}`; openModal('bundleDetailModal'); }
+  async function archiveBundle(id){const b=state.bundles.find(x=>x.id===id);if(!b)return;if(bundleState(b)!=='active'){showToast('只有待販售套裝可以解除');return;}if(!confirm(`要解除「${b.name}」嗎？品項會回到待售，套裝資料會保留為封存。`))return;b.archived=true;b.updatedAt=new Date().toISOString();await putOne('bundles',b);closeModal('bundleDetailModal');renderAll();showToast('套裝已解除，品項回到待售');}
+  async function restoreBundle(id){const b=state.bundles.find(x=>x.id===id);if(!b)return;const canRestore=bundleItems(b).length>=2&&bundleItems(b).every(item=>itemState(item)==='available');if(!canRestore){showToast('套裝中的品項已有售出、封存或加入其他套裝，不能恢復');return;}b.archived=false;b.updatedAt=new Date().toISOString();await putOne('bundles',b);closeModal('bundleDetailModal');renderAll();showToast('套裝已恢復');}
+  async function deleteBundle(id){const b=state.bundles.find(x=>x.id===id);if(!b)return;if(state.sales.some(s=>s.type==='bundle'&&s.targetId===id&&s.status==='completed')){showToast('已有完成交易的套裝不能刪除');return;}if(!confirm(`確定永久刪除「${b.name}」嗎？品項會回到待售，已取消交易仍會保留。`))return;await deleteOne('bundles',id);state.bundles=state.bundles.filter(x=>x.id!==id);closeModal('bundleDetailModal');renderAll();showToast('套裝已永久刪除');}
+
+  function openSaleForm(type,id){
+    let displayName='', suggested=null, allowed=false;
+    if(type==='item'){const item=state.items.find(i=>i.id===id); if(!item)return; allowed=itemState(item)==='available'; displayName=item.name; suggested=item.listPrice;}
+    if(type==='bundle'){const b=state.bundles.find(i=>i.id===id); if(!b)return; allowed=bundleState(b)==='active'; displayName=b.name; suggested=b.suggestedPrice;}
+    if(!allowed){showToast('這個品項目前不能建立售出交易');return;}
+    closeAllModals(); $('#saleTargetType').value=type;$('#saleTargetId').value=id;$('#saleModalTitle').textContent=`售出：${displayName}`;$('#salePrice').value=suggested??'';$('#saleShippingFee').value=DEFAULT_SHIPPING;$('#saleDate').value=localDate();$('#saleBuyer').value='';$('#saleNote').value='';openModal('saleModal');
+  }
+  async function saveSale(event){ event.preventDefault(); const type=$('#saleTargetType').value,id=$('#saleTargetId').value,price=numberOrNull($('#salePrice').value),shippingFee=numberOrNull($('#saleShippingFee').value),saleDate=$('#saleDate').value,buyer=$('#saleBuyer').value.trim(),note=$('#saleNote').value.trim(); if(price===null){showToast('請填寫 0 以上的實際售價');return;} if(shippingFee===null){showToast('請填寫 0 以上的運費');return;} if(!saleDate){showToast('請選擇售出日期');return;}
+    let snapshots=[],displayName='',costTotal=0;
+    if(type==='item'){
+      const item=state.items.find(i=>i.id===id); if(!item||itemState(item)!=='available'){showToast('這件品項狀態已變更，無法售出');return;} snapshots=[snapshotItem(item)]; displayName=item.name; costTotal=Number(item.cost||0);
+    }else if(type==='bundle'){
+      const bundle=state.bundles.find(b=>b.id===id); if(!bundle||bundleState(bundle)!=='active'){showToast('這組套裝狀態已變更，無法售出');return;} const items=bundleItems(bundle); if(items.length<2||items.some(i=>activeBundleForItem(i.id)?.id!==bundle.id)){showToast('套裝內品項狀態不正確，請先檢查套裝');return;} snapshots=items.map(snapshotItem);displayName=bundle.name;costTotal=snapshots.reduce((sum,i)=>sum+Number(i.cost||0),0);
+    } else return;
+    const sale={id:uid('sale'),type,targetId:id,itemIds:snapshots.map(i=>i.id),displayName,snapshots,costTotal,salePrice:price,shippingFee,netRevenue:price-shippingFee,profit:price-shippingFee-costTotal,soldDate:saleDate,buyer,note,status:'completed',createdAt:new Date().toISOString(),cancelledAt:null}; await putOne('sales',sale);state.sales.unshift(sale);closeModal('saleModal');renderAll();showToast(`已完成交易，扣運費後損益 ${signedMoney(sale.profit)}`);
+  }
+  function snapshotItem(item){return{id:item.id,name:item.name,category:item.category,size:item.size,shoulder:item.shoulder||'',arm:item.arm||'',bust:item.bust||'',waist:item.waist||'',hip:item.hip||'',length:item.length||'',cost:Number(item.cost||0),purchaseLocation:item.purchaseLocation||'',photoId:item.photoId||null};}
+  function openSaleDetail(id){ const sale=state.sales.find(s=>s.id===id);if(!sale){showToast('找不到交易');return;} const status=sale.status==='completed'?'完成交易':'已取消'; const items=(sale.snapshots||[]).map(s=>`<div class="history-row"><b>${escapeHtml(s.name||'未命名品項')}</b><div class="small">${escapeHtml(s.size||'未填尺寸')} ・ 歷史成本 ${money(s.cost)}</div></div>`).join('');
+    const profit=saleProfit(sale); $('#saleDetailContent').innerHTML=`<div class="detail-hero"><div class="thumb">${sale.type==='bundle'?'▦':'♧'}</div><div><div class="detail-title">${escapeHtml(sale.displayName||'交易')}</div><div class="detail-sub"><span class="status-chip ${sale.status==='completed'?'sold':'archived'}">${status}</span><br>${formatDate(sale.soldDate)}${sale.buyer?` ・ ${escapeHtml(sale.buyer)}`:''}</div></div></div><div class="detail-grid"><div class="detail-box"><small>實際售價</small><b>${money(sale.salePrice)}</b></div><div class="detail-box"><small>運費</small><b>${money(saleShipping(sale))}</b></div><div class="detail-box"><small>扣運費收入</small><b>${money(saleNet(sale))}</b></div><div class="detail-box"><small>歷史成本</small><b>${money(sale.costTotal)}</b></div><div class="detail-box"><small>交易損益</small><b style="color:${profit<0?'var(--danger)':'var(--accent)'}">${signedMoney(profit)}</b></div><div class="detail-box"><small>交易類型</small><b>${sale.type==='bundle'?'套裝':'單件'}</b></div></div>${sale.note?`<div class="detail-section"><h3>交易備註</h3><p>${escapeHtml(sale.note)}</p></div>`:''}<div class="detail-section"><h3>交易快照品項</h3><div class="wide-list">${items}</div></div>${sale.status==='completed'?`<div class="actions-row"><button class="danger-btn" style="flex:1" data-action="cancel-sale" data-id="${escapeAttr(sale.id)}">取消交易並恢復庫存</button></div><p class="form-note" style="margin-top:10px">取消不會刪除這筆歷史紀錄，會保留為「已取消」；若後續重新售出，請建立新的交易。</p>`:`<p class="form-note" style="margin-top:12px">這筆交易已取消，不會計入營收、運費與損益統計。</p>`}`; openModal('saleDetailModal'); }
+  async function cancelSale(id){ const sale=state.sales.find(s=>s.id===id);if(!sale||sale.status!=='completed')return; if(!confirm(`要取消「${sale.displayName}」這筆交易嗎？相關品項會恢復到${sale.type==='bundle'?'套裝中':'待售'}。`))return; sale.status='cancelled';sale.cancelledAt=new Date().toISOString();await putOne('sales',sale);closeModal('saleDetailModal');renderAll();showToast('交易已取消，庫存已恢復'); }
+
+  function generatedListingText(type,target){
+    if(type==='item'){ const measures=(MEASUREMENTS[target.category]||MEASUREMENTS['其他']).filter(([key])=>target[key]).map(([key,label])=>`${label} ${target[key]} cm`).join('・'); return `✦ ${target.name}\n\n類別｜${target.category||'其他'}\n尺寸｜${target.size||'請私訊詢問'}${measures?`\n平量｜${measures}`:''}\n售價｜${target.listPrice===null||target.listPrice===undefined?'請私訊詢問':money(target.listPrice)}${target.note?`\n備註｜${target.note}`:''}\n\n賣貨便出貨｜運費 38 元\n有喜歡或想詢問的歡迎留言或私訊 ♡`; }
+    const items=bundleItems(target); return `✦ ${target.name}\n\n組合內容｜${items.map(i=>i.name).join('＋')}\n套裝售價｜${target.suggestedPrice===null||target.suggestedPrice===undefined?'請私訊詢問':money(target.suggestedPrice)}${target.note?`\n備註｜${target.note}`:''}\n\n賣貨便出貨｜運費 38 元\n套裝一起帶走，歡迎留言或私訊 ♡`;
+  }
+  function listingTarget(type,id){ return type==='bundle'?state.bundles.find(x=>x.id===id):state.items.find(x=>x.id===id); }
+  function openListingAssistant(type,id){ const target=listingTarget(type,id);if(!target){showToast('找不到上架品項');return;}closeAllModals();$('#listingTargetType').value=type;$('#listingTargetId').value=id;const text=target.listingDescription||generatedListingText(type,target);$('#listingContent').innerHTML=`<div class="listing-box"><p>可先複製或用 iPhone 分享；賣貨便網址可在建立賣場後貼回來保存。</p></div><div class="field"><label for="listingStatusEdit">上架狀態</label><select id="listingStatusEdit"><option ${target.listingStatus==='未上架'?'selected':''}>未上架</option><option ${target.listingStatus==='已上架'?'selected':''}>已上架</option><option ${target.listingStatus==='保留中'?'selected':''}>保留中</option><option ${target.listingStatus==='已下架'?'selected':''}>已下架</option></select></div><div class="field"><label for="listingTextEdit">商品說明</label><textarea id="listingTextEdit" style="min-height:230px" maxlength="2500">${escapeHtml(text)}</textarea></div><div class="field"><label for="listingUrlEdit">賣貨便網址</label><input id="listingUrlEdit" type="url" maxlength="300" value="${escapeAttr(target.myShipUrl||'')}" placeholder="建立賣場後貼上網址"></div><div class="actions-row"><button class="secondary-btn" data-action="copy-listing">複製文字</button><button class="secondary-btn" data-action="share-listing">分享照片＋文字</button></div><div class="actions-row"><button class="secondary-btn" data-action="open-myship">開啟賣貨便</button><button class="primary-btn" data-action="save-listing">儲存上架資料</button></div>`;openModal('listingModal'); }
+  async function saveListing(){const type=$('#listingTargetType').value,id=$('#listingTargetId').value,target=listingTarget(type,id);if(!target)return;target.listingStatus=$('#listingStatusEdit').value;target.listingDescription=$('#listingTextEdit').value.trim();target.myShipUrl=$('#listingUrlEdit').value.trim();target.listingUpdatedAt=new Date().toISOString();target.updatedAt=new Date().toISOString();await putOne(type==='bundle'?'bundles':'items',target);renderAll();showToast('上架資料已儲存');}
+  async function copyListing(){const text=$('#listingTextEdit')?.value||'';try{await navigator.clipboard.writeText(text);showToast('商品說明已複製');}catch(e){const field=$('#listingTextEdit');field.focus();field.select();document.execCommand('copy');showToast('商品說明已複製');}}
+  async function shareListing(){const type=$('#listingTargetType').value,id=$('#listingTargetId').value,target=listingTarget(type,id),text=$('#listingTextEdit')?.value||'';if(!target)return;const ids=(type==='item'?(target.photoIds||[target.photoId]):bundleItems(target).flatMap(item=>item.photoIds||[item.photoId])).filter(Boolean).slice(0,7);const files=[];for(let i=0;i<ids.length;i++){const record=await getOne('photos',ids[i]);if(record?.blob)files.push(new File([record.blob],`Melobook_${i+1}.jpg`,{type:record.blob.type||'image/jpeg'}));}try{if(navigator.share){const payload={title:target.name,text};if(files.length&&navigator.canShare?.({files}))payload.files=files;await navigator.share(payload);return;}}catch(e){if(e?.name==='AbortError')return;}await copyListing();showToast('此裝置無法直接分享照片，文字已複製');}
+  function openMyShip(){const url=$('#listingUrlEdit')?.value.trim()||'https://myship.7-11.com.tw/';window.open(url,'_blank','noopener');}
+
+  async function refreshStorage(showResult=true){
+    const el=$('#storageInfo'); if(!el) return; const basic=`${state.items.length} 個品項・${state.bundles.length} 組套裝・${state.sales.length} 筆交易`;
+    if(!navigator.storage?.estimate){el.textContent=basic;el.dataset.ready='true';if(showResult)showToast('此瀏覽器不提供容量資訊');return;}
+    try{const estimate=await navigator.storage.estimate();const usage=estimate.usage||0,quota=estimate.quota||0;const mb=n=>`${(n/1024/1024).toFixed(n<10?1:0)} MB`;const ratio=quota?Math.round(usage/quota*100):0;el.textContent=`${basic}・已使用 ${mb(usage)} / ${mb(quota)}（${ratio}%）`;el.dataset.ready='true';if(showResult)showToast(ratio>=80?'儲存空間接近上限，請先匯出備份':'儲存空間資訊已更新');}catch(e){el.textContent=basic;el.dataset.ready='true';}
+  }
+  async function requestPersistentStorage(){ if(!navigator.storage?.persist){showToast('這個瀏覽器不支援此功能，請記得每週備份');return;} try{const ok=await navigator.storage.persist();const info=$('#persistInfo');if(info)info.textContent=ok?'已啟用優先保留；仍建議每週備份。':'瀏覽器尚未保證保留，請從主畫面 App 使用並定期備份。';showToast(ok?'已啟用優先保留資料':'尚未取得保留保證，請定期備份');}catch(e){showToast('無法設定，請定期備份');} }
+  function blobToDataUrl(blob){ return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob);}); }
+  function dataUrlToBlob(dataUrl){ const [header,data]=dataUrl.split(',');const mime=(header.match(/data:(.*?);base64/)||[])[1]||'image/jpeg';const binary=atob(data);const bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);return new Blob([bytes],{type:mime}); }
+  async function exportBackup(){
+    try{ const photoRecords=await getAll('photos');const photos=[];for(const p of photoRecords){if(p.blob)photos.push({id:p.id,dataUrl:await blobToDataUrl(p.blob),createdAt:p.createdAt||null});}
+      const exportedAt=new Date().toISOString(); const payload={app:'★Melobook★',schemaVersion:APP_VERSION,iteration:'PWA-Iteration-01',exportedAt,items:state.items,bundles:state.bundles,sales:state.sales,photos,settings:{demoMode:state.settings.demoMode,lastBackupAt:exportedAt}}; const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`Melobook-PWA-Iteration-01-備份_${localDate().replaceAll('-','')}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);state.settings.lastBackupAt=exportedAt;await saveSettings();renderSettings();showToast(`已匯出備份（${photos.length} 張照片）`);
+    }catch(e){console.error(e);showToast('匯出失敗，請確認瀏覽器允許下載檔案');}
+  }
+  function asDataUrl(value){if(typeof value!=='string'||!value.trim())return null;return value.startsWith('data:')?value:`data:image/jpeg;base64,${value}`;}
+  function pick(raw,camel,pascal){return raw?.[camel]??raw?.[pascal];}
+  async function normalizeImportedData(data){
+    const rawItems=data.items||data.Items,rawBundles=data.bundles||data.Bundles,rawSales=data.sales||data.Sales;if(!Array.isArray(rawItems)||!Array.isArray(rawBundles)||!Array.isArray(rawSales))throw new Error('備份檔格式不正確');
+    const photos=[];for(const p of (data.photos||data.Photos||[])){if(p?.id&&typeof p.dataUrl==='string')photos.push({id:String(p.id),dataUrl:p.dataUrl,createdAt:p.createdAt||new Date().toISOString()});}
+    const items=[];for(const raw of rawItems){const id=String(pick(raw,'id','Id')||uid('item')),photoIds=Array.isArray(raw.photoIds)?raw.photoIds.map(String):[];const embedded=Array.isArray(raw.PhotoBase64List)&&raw.PhotoBase64List.length?raw.PhotoBase64List:[raw.PhotoBase64].filter(Boolean);for(const value of embedded.slice(0,7)){const dataUrl=asDataUrl(value);if(dataUrl){const photoId=uid('photo');photos.push({id:photoId,dataUrl,createdAt:new Date().toISOString()});photoIds.push(photoId);}}const legacy=pick(raw,'photoId','PhotoId');if(!photoIds.length&&legacy)photoIds.push(String(legacy));items.push({id,name:String(pick(raw,'name','Name')||'未命名品項'),category:String(pick(raw,'category','Category')||'其他'),size:String(pick(raw,'size','Size')||''),shoulder:String(pick(raw,'shoulder','ShoulderWidth')||''),arm:String(pick(raw,'arm','ArmCircumference')||''),bust:String(pick(raw,'bust','Bust')||''),waist:String(pick(raw,'waist','Waist')||''),hip:String(pick(raw,'hip','Hip')||''),length:String(pick(raw,'length','GarmentLength')||''),cost:Number(pick(raw,'cost','Cost')||0),listPrice:numberOrNull(pick(raw,'listPrice','ListPrice')),purchaseLocation:String(pick(raw,'purchaseLocation','PurchaseLocation')||''),note:String(pick(raw,'note','Notes')||''),photoIds:[...new Set(photoIds)].slice(0,7),photoId:photoIds[0]||null,listingStatus:String(pick(raw,'listingStatus','ListingStatus')||'未上架'),listingDescription:String(pick(raw,'listingDescription','ListingDescription')||''),myShipUrl:String(pick(raw,'myShipUrl','MyShipUrl')||''),listingUpdatedAt:pick(raw,'listingUpdatedAt','ListingUpdatedAt')||null,archived:!!pick(raw,'archived','Archived'),createdAt:pick(raw,'createdAt','CreatedAt')||new Date().toISOString(),updatedAt:pick(raw,'updatedAt','UpdatedAt')||new Date().toISOString()});}
+    const bundles=rawBundles.map(raw=>({id:String(pick(raw,'id','Id')||uid('bundle')),name:String(pick(raw,'name','Name')||'未命名套裝'),itemIds:[...new Set((pick(raw,'itemIds','ItemIds')||[]).map(String))],suggestedPrice:numberOrNull(pick(raw,'suggestedPrice','SuggestedPrice')),note:String(pick(raw,'note','Notes')||''),listingStatus:String(pick(raw,'listingStatus','ListingStatus')||'未上架'),listingDescription:String(pick(raw,'listingDescription','ListingDescription')||''),myShipUrl:String(pick(raw,'myShipUrl','MyShipUrl')||''),listingUpdatedAt:pick(raw,'listingUpdatedAt','ListingUpdatedAt')||null,archived:!!pick(raw,'archived','Archived'),createdAt:pick(raw,'createdAt','CreatedAt')||new Date().toISOString(),updatedAt:pick(raw,'updatedAt','UpdatedAt')||new Date().toISOString()}));
+    const itemById=new Map(items.map(i=>[i.id,i]));const sales=rawSales.map(raw=>{const itemIds=(pick(raw,'itemIds','ItemIds')||[]).map(String),salePrice=Number(pick(raw,'salePrice','SalePrice')||0),costTotal=Number(pick(raw,'costTotal','CostTotal')||0),shippingFee=Number(pick(raw,'shippingFee','ShippingFee')??DEFAULT_SHIPPING);const rawSnapshots=pick(raw,'snapshots','Snapshots')||[];const snapshots=rawSnapshots.map(s=>{const id=String(pick(s,'id','ItemId')||'');const item=itemById.get(id);return{id,name:String(pick(s,'name','Name')||item?.name||'未命名品項'),category:String(pick(s,'category','Category')||item?.category||'其他'),size:String(pick(s,'size','Size')||''),shoulder:String(pick(s,'shoulder','ShoulderWidth')||''),arm:String(pick(s,'arm','ArmCircumference')||''),bust:String(pick(s,'bust','Bust')||''),waist:String(pick(s,'waist','Waist')||''),hip:String(pick(s,'hip','Hip')||''),length:String(pick(s,'length','GarmentLength')||''),cost:Number(pick(s,'cost','Cost')||0),purchaseLocation:String(pick(s,'purchaseLocation','PurchaseLocation')||''),photoId:item?.photoId||pick(s,'photoId','PhotoId')||null};});return{id:String(pick(raw,'id','Id')||uid('sale')),type:String(pick(raw,'type','Type'))==='bundle'?'bundle':'item',targetId:String(pick(raw,'targetId','TargetId')||''),itemIds,displayName:String(pick(raw,'displayName','DisplayName')||'交易'),snapshots,costTotal,salePrice,shippingFee,netRevenue:salePrice-shippingFee,profit:salePrice-shippingFee-costTotal,soldDate:normalizeDate(pick(raw,'soldDate','SoldDate')),buyer:String(pick(raw,'buyer','Buyer')||''),note:String(pick(raw,'note','Notes')||''),status:String(pick(raw,'status','Status'))==='cancelled'?'cancelled':'completed',createdAt:pick(raw,'createdAt','CreatedAt')||new Date().toISOString(),cancelledAt:pick(raw,'cancelledAt','CancelledAt')||null};});return{items,bundles,sales,photos};
+  }
+  async function importBackupFile(file){
+    if(!file) return; try{const data=JSON.parse(await file.text());const normalized=await normalizeImportedData(data);if(!confirm(`確定匯入 ${normalized.items.length} 個品項、${normalized.bundles.length} 組套裝、${normalized.sales.length} 筆交易嗎？目前資料會被覆蓋。`))return;await clearAllStores();for(const item of normalized.items)await putOne('items',item);for(const b of normalized.bundles)await putOne('bundles',b);for(const s of normalized.sales)await putOne('sales',s);for(const p of normalized.photos){if(p?.id&&typeof p.dataUrl==='string'&&p.dataUrl.startsWith('data:'))await putOne('photos',{id:String(p.id),blob:dataUrlToBlob(p.dataUrl),createdAt:p.createdAt||new Date().toISOString()});}state.photoUrls.forEach(url=>URL.revokeObjectURL(url));state.photoUrls.clear();state.settings={onboarded:true,demoMode:!!data?.settings?.demoMode,lastBackupAt:data.exportedAt||null};await saveSettings();await loadState();renderAll();showToast('資料匯入完成');
+    }catch(e){console.error(e);showToast(e.message==='備份檔格式不正確'?'不是有效的 Melobook／衣本帳資料檔':'還原失敗，備份檔可能已損壞');}finally{$('#importFileInput').value='';}
+  }
+  async function clearEverything(){const result=prompt('此動作會永久刪除所有品項、照片、套裝和交易。請輸入「清空」確認：');if(result!=='清空')return;await clearAllStores();state.photoUrls.forEach(url=>URL.revokeObjectURL(url));state.photoUrls.clear();state.items=[];state.bundles=[];state.sales=[];state.settings={onboarded:true,demoMode:false,lastBackupAt:null};await saveSettings();renderAll();showToast('所有資料已清空');}
+  async function loadDemoData(confirmFirst=true){if(confirmFirst&&state.items.length&& !confirm('載入示範資料會清除目前全部資料，確定要繼續嗎？'))return;await clearAllStores();const now=new Date().toISOString();const month=localMonth();const ids={a:'demo_item_a',b:'demo_item_b',c:'demo_item_c',d:'demo_item_d',e:'demo_item_e'};const demoItems=[
+      {id:ids.a,name:'Vintage 針織背心',category:'上衣',size:'Free',shoulder:'34',bust:'46',length:'52',cost:180,listPrice:420,purchaseLocation:'古著市集',note:'狀況良好，適合疊穿',photoId:null,photoIds:[],listingStatus:'已上架',listingDescription:'',myShipUrl:'',archived:false,createdAt:now,updatedAt:now},
+      {id:ids.b,name:'深藍直筒牛仔褲',category:'褲子',size:'M',waist:'36',hip:'48',length:'98',cost:260,listPrice:560,purchaseLocation:'韓國東大門',note:'腰圍平量 36 cm',photoId:null,photoIds:[],listingStatus:'未上架',archived:false,createdAt:now,updatedAt:now},
+      {id:ids.c,name:'法式碎花上衣',category:'上衣',size:'S',shoulder:'35',bust:'43',length:'50',cost:150,listPrice:350,purchaseLocation:'二手選物店',note:'與長裙可做套裝',photoId:null,photoIds:[],listingStatus:'已上架',archived:false,createdAt:now,updatedAt:now},
+      {id:ids.d,name:'米白百褶長裙',category:'裙裝',size:'M',waist:'35',hip:'50',length:'78',cost:220,listPrice:480,purchaseLocation:'蝦皮二手',note:'有內裡',photoId:null,photoIds:[],listingStatus:'已上架',archived:false,createdAt:now,updatedAt:now},
+      {id:ids.e,name:'咖啡色短版外套',category:'外套',size:'Free',shoulder:'39',bust:'49',length:'51',cost:320,listPrice:750,purchaseLocation:'日系古著店',note:'已售出範例',photoId:null,photoIds:[],listingStatus:'已下架',archived:false,createdAt:now,updatedAt:now}
+    ];const bundle={id:'demo_bundle_a',name:'週末約會套裝',itemIds:[ids.c,ids.d],suggestedPrice:720,note:'上衣＋長裙，不拆售',listingStatus:'已上架',listingDescription:'',myShipUrl:'',archived:false,createdAt:now,updatedAt:now};const sale={id:'demo_sale_a',type:'item',targetId:ids.e,itemIds:[ids.e],displayName:'咖啡色短版外套',snapshots:[snapshotItem(demoItems[4])],costTotal:320,salePrice:680,shippingFee:38,netRevenue:642,profit:322,soldDate:localDate(),buyer:'@vintage_daily',note:'賣貨便成交',status:'completed',createdAt:now,cancelledAt:null};for(const x of demoItems)await putOne('items',x);await putOne('bundles',bundle);await putOne('sales',sale);state.settings={onboarded:true,demoMode:true,lastBackupAt:null};await saveSettings();await loadState();renderAll();showToast('已載入示範資料');}
+
+  async function handleAction(event){ const target=event.target.closest('[data-action]');if(!target)return; event.preventDefault();event.stopPropagation();const action=target.dataset.action; const id=target.dataset.id; const modal=target.dataset.modal; const type=target.dataset.type; const index=Number(target.dataset.index); try{
+    switch(action){
+      case 'close-modal':closeModal(modal);break;case 'open-add-menu':openModal('addMenuModal');break;
+      case 'add-item':closeAllModals();await openItemForm();break;case 'add-bundle':closeAllModals();openBundleForm();break;
+      case 'go-items':showTab('items');break;case 'go-sales':showTab('sales');break;case 'go-settings':showTab('settings');break;
+      case 'open-item':openItemDetail(id);break;case 'edit-item':closeModal('itemDetailModal');await openItemForm(id);break;case 'archive-item':await archiveItem(id);break;case 'restore-item':await restoreItem(id);break;case 'delete-item':await deleteItem(id);break;
+      case 'open-bundle':openBundleDetail(id);break;case 'edit-bundle':closeModal('bundleDetailModal');openBundleForm(id);break;case 'archive-bundle':await archiveBundle(id);break;case 'restore-bundle':await restoreBundle(id);break;case 'delete-bundle':await deleteBundle(id);break;
+      case 'open-sell-item':closeAllModals();openSaleForm('item',id);break;case 'open-sell-bundle':closeAllModals();openSaleForm('bundle',id);break;
+      case 'open-sale-detail':openSaleDetail(id);break;case 'cancel-sale':await cancelSale(id);break;
+      case 'listing-assistant':openListingAssistant(type,id);break;case 'save-listing':await saveListing();break;case 'copy-listing':await copyListing();break;case 'share-listing':await shareListing();break;case 'open-myship':openMyShip();break;
+      case 'remove-edit-photo':await removeEditingPhoto(index);break;case 'make-primary-photo':await makePrimaryPhoto(index);break;
+      case 'refresh-storage':await refreshStorage(true);break;case 'request-persist':await requestPersistentStorage();break;case 'export-backup':await exportBackup();break;case 'import-backup':$('#importFileInput').click();break;case 'clear-all':await clearEverything();break;case 'load-demo':await loadDemoData(true);break;
+      case 'welcome-demo':closeModal('welcomeModal');await loadDemoData(false);break;case 'welcome-empty':state.settings={...state.settings,onboarded:true,demoMode:false,lastBackupAt:null};await saveSettings();closeModal('welcomeModal');renderAll();showToast('已從空白開始');break;
+    }
+  }catch(error){console.error(error);showToast('操作失敗，請再試一次');}
+  }
+  function bindEvents(){
+    document.addEventListener('click',handleAction);
+    $$('.tab').forEach(tab=>tab.addEventListener('click',()=>showTab(tab.dataset.tab)));
+    $('#dashboardMonth').addEventListener('change',e=>{state.selectedMonth=e.target.value||localMonth();renderDashboard();});
+    $('#salesMonth').addEventListener('change',e=>{state.selectedSaleMonth=e.target.value||localMonth();renderSales();});
+    $('#itemSearch').addEventListener('input',renderItems);
+    $('#itemFilters').addEventListener('click',e=>{const btn=e.target.closest('[data-filter]');if(!btn)return;state.itemFilter=btn.dataset.filter;$$('#itemFilters .pill').forEach(x=>x.classList.toggle('active',x===btn));renderItems();});
+    $('#salesFilters').addEventListener('click',e=>{const btn=e.target.closest('[data-sales-filter]');if(!btn)return;state.salesFilter=btn.dataset.salesFilter;$$('#salesFilters .pill').forEach(x=>x.classList.toggle('active',x===btn));renderSales();});
+    $('#itemForm').addEventListener('submit',saveItem); $('#bundleForm').addEventListener('submit',saveBundle); $('#saleForm').addEventListener('submit',saveSale);
+    bindPhotoInput(); $('#itemCategory').addEventListener('change',e=>renderMeasurementFields(e.target.value));
+    $('#importFileInput').addEventListener('change',e=>importBackupFile(e.target.files?.[0]));
+    $$('.modal-backdrop').forEach(backdrop=>backdrop.addEventListener('click',e=>{if(e.target===backdrop && backdrop.id!=='welcomeModal') closeModal(backdrop.id);}));
+  }
+  async function init(){
+    try{state.db=await openDb(); await loadState(); bindEvents(); renderAll(); if(!state.settings.onboarded)openModal('welcomeModal'); if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./service-worker.js').catch(()=>{});}
+    catch(error){console.error(error);alert('無法啟動本機資料庫。請改用 Chrome、Edge、Safari 或重新開啟檔案。');}
+    finally{$('#loading').classList.add('hidden');}
+  }
+  window.addEventListener('beforeunload',()=>{state.photoUrls.forEach(url=>URL.revokeObjectURL(url));state.pendingPhotoEntries.forEach(entry=>{if(entry.previewUrl)URL.revokeObjectURL(entry.previewUrl);});});
+  init();
+})();
+</script>
+</body>
+</html>
